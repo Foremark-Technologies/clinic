@@ -28,14 +28,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   return (
     <div>
       {/* Hero */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-11">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="flex flex-col items-start gap-5 lg:col-span-6">
-            <h1 className="text-4xl font-bold leading-[1.08] tracking-tight text-[#0F2942] sm:text-5xl">
-              Healthcare Made Human.
+            <h1 className="text-4xl font-bold leading-[1.04] tracking-tight text-[#0F2942] sm:text-5xl lg:text-[3.5rem]">
+              Healthcare
+              <br />
+              Made Human.
             </h1>
 
-            <p className="max-w-lg text-base leading-relaxed text-[#0F2942]/75">
+            <p className="max-w-lg text-base leading-relaxed text-[#0F2942]/75 sm:text-lg">
               Unhurried outpatient care with MMC-registered specialists,
               transparent INR fees, and support in English, मराठी, and हिंदी.
             </p>
@@ -65,7 +67,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <img
               src="/images/consultation.jpg"
               alt="Doctor consulting with a patient at Carely Health Clinic"
-              className="h-[380px] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] sm:h-[440px]"
+              className="h-[340px] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] sm:h-[380px]"
             />
 
             <div className="absolute right-4 bottom-4 w-[240px] rounded-xl border border-[#E5E0D8] bg-white/95 p-4 backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-1">
@@ -161,14 +163,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               className="clinic-card group flex cursor-pointer flex-col justify-between rounded-xl border border-[#E5E0D8] bg-white p-6"
             >
               <div>
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="text-base font-bold text-[#0F2942] transition-colors group-hover:text-[#B85D43]">
-                    {dept.title}
-                  </h3>
-                  <span className="shrink-0 text-sm font-bold text-[#0F2942]">
-                    {dept.fee}
-                  </span>
-                </div>
+                <h3 className="text-base font-bold text-[#0F2942] transition-colors group-hover:text-[#B85D43]">
+                  {dept.title}
+                </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#0F2942]/70">
                   {dept.description}
                 </p>
@@ -300,6 +297,38 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 );
               })}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pre-Footer Appointment & Help Strip */}
+      <section className="border-t border-[#E5E0D8] bg-white">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-10 sm:flex-row sm:items-center sm:px-6">
+          <div>
+            <h2 className="text-xl font-bold text-[#0F2942]">
+              Need an appointment or have a question?
+            </h2>
+            <p className="mt-1 text-sm text-[#0F2942]/70">
+              Walk in daily from 08:30 AM – 08:30 PM at Civil Lines, Nagpur or
+              call {CLINIC_CONTACT.phone}.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => onNavigate('book')}
+              className="clinic-btn-primary inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#0F2942] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0F2942]/90"
+            >
+              Book an Appointment
+              <ArrowRight className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('rates')}
+              className="clinic-btn-secondary cursor-pointer rounded-md border border-[#E5E0D8] bg-[#FAF7F2] px-5 py-2.5 text-sm font-semibold text-[#0F2942]"
+            >
+              Rates &amp; Charges
+            </button>
           </div>
         </div>
       </section>
