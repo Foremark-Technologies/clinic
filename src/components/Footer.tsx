@@ -1,0 +1,152 @@
+import React from 'react';
+import { CarelyLogo } from './Navbar';
+import { Language, PageId } from '../types';
+
+interface FooterProps {
+  onNavigate: (page: PageId) => void;
+  language: Language;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onNavigate, language }) => {
+  const go = (page: PageId) => {
+    onNavigate(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <footer className="no-print border-t border-[#0F2942] bg-[#0F2942] text-white">
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
+          {/* Brand + Trilingual Support Note */}
+          <div className="md:col-span-5">
+            <CarelyLogo inverted />
+            <p className="mt-3 max-w-sm text-xs leading-relaxed text-white/75">
+              {language === 'en'
+                ? 'Compassionate, transparent outpatient care. Registration MH/NGP/2024/08412 · Maharashtra Clinical Establishments Registry.'
+                : language === 'mr'
+                  ? 'संवेदनशील व पारदर्शक बाह्यरुग्ण सेवा. नोंदणी MH/NGP/2024/08412 · महाराष्ट्र क्लिनिकल एस्टॅब्लिशमेंट्स रजिस्ट्री.'
+                  : 'संवेदनशील और पारदर्शी बाह्यरोगी देखभाल। पंजीकरण MH/NGP/2024/08412 · महाराष्ट्र क्लिनिकल एस्टैब्लिशमेंट रजिस्ट्री।'}
+            </p>
+            <p className="mt-3 inline-flex items-center gap-2 rounded border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-white/90">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#B85D43]" />
+              Trilingual Support: English · मराठी · हिंदी
+            </p>
+          </div>
+
+          {/* 3 Short Link Columns */}
+          <div className="grid grid-cols-3 gap-6 md:col-span-7">
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                Services
+              </h3>
+              <ul className="mt-3 space-y-2 text-sm text-white/85">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => go('services')}
+                    className="cursor-pointer hover:text-white"
+                  >
+                    Primary Care
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => go('services')}
+                    className="cursor-pointer hover:text-white"
+                  >
+                    Diagnostics
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => go('doctors')}
+                    className="cursor-pointer hover:text-white"
+                  >
+                    Our Doctors
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                Patients
+              </h3>
+              <ul className="mt-3 space-y-2 text-sm text-white/85">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => go('rates')}
+                    className="cursor-pointer hover:text-white"
+                  >
+                    Rates &amp; Charges
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => go('rights')}
+                    className="cursor-pointer hover:text-white"
+                  >
+                    Patients&apos; Rights
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => go('rates')}
+                    className="cursor-pointer hover:text-white"
+                  >
+                    Consent Policy
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                Company
+              </h3>
+              <ul className="mt-3 space-y-2 text-sm text-white/85">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => go('about')}
+                    className="cursor-pointer hover:text-white"
+                  >
+                    About Carely
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => go('doctors')}
+                    className="cursor-pointer hover:text-white"
+                  >
+                    Clinic Registry
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => go('home')}
+                    className="cursor-pointer hover:text-white"
+                  >
+                    Contact &amp; Hours
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-5 flex flex-col items-start justify-between gap-2 border-t border-white/10 pt-4 text-xs text-white/75 sm:flex-row sm:items-center">
+          <span>Trilingual Support: English | मराठी | हिंदी • © 2026 Carely. All rights reserved.</span>
+          <span className="text-white/55">24, Civil Lines, Nagpur · Mon–Sun 08:30 – 20:30</span>
+        </div>
+      </div>
+    </footer>
+  );
+};
