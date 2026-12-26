@@ -15,7 +15,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language }) => {
 
   return (
     <footer className="no-print border-t border-[#0F2942] bg-[#0F2942] text-white">
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
           {/* Brand + Trilingual Support Note */}
           <div className="md:col-span-5">
@@ -143,7 +143,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language }) => {
         </div>
 
         <div className="mt-5 flex flex-col items-start justify-between gap-2 border-t border-white/10 pt-4 text-xs text-white/75 sm:flex-row sm:items-center">
-          <span>Trilingual Support: English | मराठी | हिंदी • © 2026 Carely. All rights reserved.</span>
+          <span>Trilingual Support: English | मराठी | हिंदी • © 2026 Carely.</span>
           <span className="text-white/55">24, Civil Lines, Nagpur · Mon–Sun 08:30 – 20:30</span>
         </div>
       </div>

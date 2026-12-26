@@ -48,16 +48,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const [videoOpen, setVideoOpen] = useState(false);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8 lg:py-9">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       {/* Compact 2-Column Hero Grid */}
-      <section className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-10">
+      <section className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
         {/* Left Column (~50%) */}
-        <div>
+        <div className="lg:col-span-6">
           <span className="inline-flex items-center rounded-full border border-[#B85D43]/30 bg-[#B85D43]/10 px-3 py-1 text-xs font-semibold tracking-wide text-[#B85D43]">
             Better Care. Brighter Tomorrows.
           </span>
 
-          <h1 className="mt-4 text-4xl font-bold tracking-tight text-[#0F2942] sm:text-5xl lg:leading-[1.06]">
+          <h1 className="mt-4 text-4xl font-bold leading-[1.05] tracking-tight text-[#0F2942] sm:text-5xl">
             Healthcare Made Human.
           </h1>
 
@@ -112,7 +112,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               return (
                 <div
                   key={feature.title}
-                  className="rounded-lg border border-[#E5E0D8] bg-white p-3.5"
+                  className="rounded-xl border border-[#E5E0D8] bg-white px-3 py-3.5"
                 >
                   <div className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#E5E0D8] bg-[#FAF7F2] text-[#B85D43]">
                     <Icon className="h-4 w-4 stroke-[1.75]" />
@@ -130,11 +130,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
 
         {/* Right Column (~50%): Photo with Overlays */}
-        <div className="relative overflow-hidden rounded-[16px] border border-[#E5E0D8] bg-white">
+        <div className="relative overflow-hidden rounded-2xl border border-[#E5E0D8] bg-white lg:col-span-6">
           <img
             src="/images/consultation.jpg"
             alt="Doctor consulting with a patient at Carely Health Clinic"
-            className="h-[360px] w-full object-cover sm:h-[420px] lg:h-[440px]"
+            className="h-[380px] w-full object-cover sm:h-[440px]"
           />
 
           {/* Subtle 5.0 Rating Quote Pill (bottom-left) */}
