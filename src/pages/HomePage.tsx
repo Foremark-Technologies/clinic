@@ -52,21 +52,33 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       {/* Compact 2-Column Hero Grid */}
       <section className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
         {/* Left Column (~50%) */}
-        <div className="flex flex-col items-start gap-3.5 lg:col-span-6">
-          <span className="inline-flex items-center rounded-full border border-[#B85D43]/30 bg-[#B85D43]/10 px-3 py-1 text-xs font-semibold tracking-wide text-[#B85D43]">
+        <div className="flex flex-col items-start lg:col-span-6">
+          <span className="mb-4 inline-flex items-center rounded-full border border-[#B85D43]/30 bg-[#B85D43]/10 px-3 py-1 text-xs font-semibold tracking-wide text-[#B85D43]">
             Better Care. Brighter Tomorrows.
           </span>
 
-          <h1 className="text-4xl font-bold leading-[1.05] tracking-tight text-[#0F2942] sm:text-5xl">
-            Healthcare Made Human.
+          <h1
+            className="mb-4"
+            style={{
+              fontFamily: "'Inter', sans-serif",
+              fontWeight: 700,
+              color: '#0F2942',
+              fontSize: 'clamp(3rem, 5.2vw, 4.75rem)',
+              lineHeight: 1.02,
+              letterSpacing: '-0.03em',
+            }}
+          >
+            <span>Healthcare</span>
+            <br />
+            <span>Made Human.</span>
           </h1>
 
-          <p className="max-w-lg text-sm leading-relaxed text-[#0F2942]/75 sm:text-base">
+          <p className="mb-6 max-w-xl text-base leading-relaxed text-[#0F2942]/75 md:text-lg">
             Accessible, compassionate, and personalized care for you and your
             family. Connect with verified medical experts in person or online.
           </p>
 
-          <div className="mt-1 flex flex-wrap items-center gap-3">
+          <div className="mb-5 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => onNavigate('book')}
@@ -86,7 +98,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </div>
 
           {/* Inline Trust Row (3 overlapping avatars + text, no border box) */}
-          <div className="mt-1 flex items-center gap-3">
+          <div className="mb-6 flex items-center gap-3">
             <div className="flex -space-x-2">
               {AVATARS.map((av) => (
                 <span
@@ -106,7 +118,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </div>
 
           {/* Compact 4-Column Horizontal Feature Row (Icon + Title only) */}
-          <div className="mt-2 grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="grid w-full grid-cols-2 gap-3.5 sm:grid-cols-4">
             {FEATURES.map((feature) => {
               const Icon = feature.icon;
               return (
