@@ -52,21 +52,21 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       {/* Compact 2-Column Hero Grid */}
       <section className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
         {/* Left Column (~50%) */}
-        <div className="lg:col-span-6">
+        <div className="flex flex-col items-start gap-3.5 lg:col-span-6">
           <span className="inline-flex items-center rounded-full border border-[#B85D43]/30 bg-[#B85D43]/10 px-3 py-1 text-xs font-semibold tracking-wide text-[#B85D43]">
             Better Care. Brighter Tomorrows.
           </span>
 
-          <h1 className="mt-4 text-4xl font-bold leading-[1.05] tracking-tight text-[#0F2942] sm:text-5xl">
+          <h1 className="text-4xl font-bold leading-[1.05] tracking-tight text-[#0F2942] sm:text-5xl">
             Healthcare Made Human.
           </h1>
 
-          <p className="mt-3.5 max-w-lg text-sm leading-relaxed text-[#0F2942]/75 sm:text-base">
+          <p className="max-w-lg text-sm leading-relaxed text-[#0F2942]/75 sm:text-base">
             Accessible, compassionate, and personalized care for you and your
             family. Connect with verified medical experts in person or online.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="mt-1 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => onNavigate('book')}
@@ -86,7 +86,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </div>
 
           {/* Inline Trust Row (3 overlapping avatars + text, no border box) */}
-          <div className="mt-6 flex items-center gap-3">
+          <div className="mt-1 flex items-center gap-3">
             <div className="flex -space-x-2">
               {AVATARS.map((av) => (
                 <span
@@ -105,14 +105,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* Compact 4-Column Horizontal Feature Row */}
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {/* Compact 4-Column Horizontal Feature Row (Icon + Title only) */}
+          <div className="mt-2 grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
             {FEATURES.map((feature) => {
               const Icon = feature.icon;
               return (
                 <div
                   key={feature.title}
-                  className="rounded-xl border border-[#E5E0D8] bg-white px-3 py-3.5"
+                  className="rounded-xl border border-[#E5E0D8] bg-white px-3 py-4"
                 >
                   <div className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#E5E0D8] bg-[#FAF7F2] text-[#B85D43]">
                     <Icon className="h-4 w-4 stroke-[1.75]" />
@@ -120,9 +120,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   <h2 className="mt-2.5 text-xs font-bold leading-snug text-[#0F2942]">
                     {feature.title}
                   </h2>
-                  <p className="mt-1 text-[11px] leading-snug text-[#0F2942]/65">
-                    {feature.description}
-                  </p>
                 </div>
               );
             })}

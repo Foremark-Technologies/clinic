@@ -25,7 +25,9 @@ export const CarelyLogo: React.FC<{ inverted?: boolean }> = ({ inverted = false 
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
         <path
           d="M6.5 2H9.5V6.5H14V9.5H9.5V14H6.5V9.5H2V6.5H6.5V2Z"
-          fill="currentColor"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
         />
       </svg>
     </span>
@@ -111,9 +113,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <button
                     type="button"
                     onClick={() => onLanguageChange(lang.code)}
-                    className={`cursor-pointer rounded px-2 py-1 transition-colors ${
+                    className={`cursor-pointer rounded px-2.5 py-1 transition-colors ${
                       active
-                        ? 'font-semibold text-[#B85D43]'
+                        ? 'bg-[#0F2942] font-semibold text-white'
                         : 'text-[#0F2942]/70 hover:text-[#0F2942]'
                     }`}
                   >
