@@ -36,4 +36,34 @@ export interface Doctor {
   specialty: string;
   mmcNumber: string;
   photo: string;
+  experience: string;
+  languages: string[];
+  schedule: string;
+  consultationFee: string;
+  bio: string;
+  focusAreas: string[];
+}
+
+export interface ClinicDepartment {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  fee: string;
+  duration: string;
+  highlights: string[];
+}
+
+export interface ClinicTestimonial {
+  id: string;
+  patientName: string;
+  visitType: string;
+  quote: string;
+  rating: number;
+  date: string;
+}
+
+export interface ClinicFaq {
+  question: string;
+  answer: string;
 }

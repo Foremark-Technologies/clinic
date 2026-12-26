@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { CustomCursor } from './components/CustomCursor';
 import { Footer } from './components/Footer';
 import { CertificateModal, LoginModal } from './components/Modals';
 import { Navbar } from './components/Navbar';
@@ -87,6 +88,7 @@ export function App() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FAF7F2] text-[#0F2942]">
+      <CustomCursor />
       <Navbar
         currentPage={currentPage}
         onNavigate={(page) => handleNavigate(page)}

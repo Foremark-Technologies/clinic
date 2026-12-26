@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { FileText } from 'lucide-react';
 import { CLINIC_REGISTRATION, DOCTORS } from '../data/clinicData';
 import { PageId } from '../types';
@@ -12,22 +12,27 @@ export const DoctorsPage: React.FC<DoctorsPageProps> = ({
   onOpenCertificate,
   onNavigate,
 }) => {
+  const [selectedSpecialty, setSelectedSpecialty] = useState<string>('All');
+
+  const specialties = ['All', ...DOCTORS.map((d) => d.specialty)];
+  const filteredDoctors =
+    selectedSpecialty === 'All'
+      ? DOCTORS
+      : DOCTORS.filter((d) => d.specialty === selectedSpecialty);
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
-      {/* Header & Intro */}
+      {/* Header */}
       <div className="max-w-2xl">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#B85D43]/30 bg-[#B85D43]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#B85D43]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#B85D43]" />
-          MEDICAL DIRECTORY &amp; CREDENTIALS
-        </span>
-        <h1 className="mt-4 text-3xl font-bold tracking-tight text-[#0F2942] sm:text-4xl lg:text-5xl lg:leading-[1.08]">
-          Our Doctors
-          <br />
-          &amp; Clinic Registration.
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#B85D43]">
+          Medical Directory
+        </p>
+        <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#0F2942] sm:text-4xl lg:text-5xl lg:leading-[1.08]">
+          Our Doctors &amp; Clinic Registration.
         </h1>
         <p className="mt-4 text-base leading-relaxed text-[#0F2942]/75">
-          Verified medical practitioners and clinical establishment registration
-          in compliance with statutory standards.
+          Verified Maharashtra Medical Council practitioners and statutory
+          clinical establishment registration.
         </p>
       </div>
 
@@ -75,37 +80,73 @@ export const DoctorsPage: React.FC<DoctorsPageProps> = ({
           <button
             type="button"
             onClick={onOpenCertificate}
-            className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#E5E0D8] bg-white px-4 py-2.5 text-sm font-semibold text-[#0F2942] transition-colors hover:border-[#0F2942]/40"
+            className="clinic-btn-secondary inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#E5E0D8] bg-white px-4 py-2.5 text-sm font-semibold text-[#0F2942]"
           >
-            <FileText className="h-4 w-4 text-[#0F2942]" />
+            <FileText className="h-4 w-4 text-[#B85D43]" />
             View Registration Certificate
           </button>
         </div>
       </section>
 
-      {/* 3-Column Doctor Cards Grid */}
-      <section className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-3">
-        {DOCTORS.map((doctor) => (
+      {/* Specialty Filter */}
+      <div className="mt-8 flex flex-wrap items-center gap-2">
+        {specialties.map((spec) => {
+          const active = selectedSpecialty === spec;
+          return (
+            <button
+              key={spec}
+              type="button"
+              onClick={() => setSelectedSpecialty(spec)}
+              className={`cursor-pointer rounded-full border px-4 py-1.5 text-xs font-semibold transition-all duration-200 ${
+                active
+                  ? 'border-[#0F2942] bg-[#0F2942] text-white'
+                  : 'border-[#E5E0D8] bg-white text-[#0F2942]/75 hover:border-[#B85D43]/50 hover:text-[#0F2942]'
+              }`}
+            >
+              {spec}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Doctor Cards Grid */}
+      <section className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {filteredDoctors.map((doctor) => (
           <article
             key={doctor.slug}
-            className="flex flex-col rounded-2xl border border-[#E5E0D8] bg-white p-4"
+            className="clinic-card group flex flex-col justify-between rounded-2xl border border-[#E5E0D8] bg-white p-5 sm:flex-row sm:gap-5"
           >
-            <img
-              src={doctor.photo}
-              alt={doctor.name}
-              className="aspect-video w-full rounded-xl object-cover object-top"
-            />
+            <div className="shrink-0 overflow-hidden rounded-xl border border-[#E5E0D8] bg-[#FAF7F2] sm:w-44">
+              <img
+                src={doctor.photo}
+                alt={doctor.name}
+                className="aspect-[4/3] h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03] sm:aspect-auto"
+              />
+            </div>
 
-            <div className="mt-4 flex flex-1 flex-col justify-between">
+            <div className="mt-4 flex flex-1 flex-col justify-between sm:mt-0">
               <div>
-                <h2 className="text-[18px] font-bold text-[#0F2942]">
-                  {doctor.name}
-                </h2>
-                <p className="mt-1 text-sm text-[#334155]">
-                  {doctor.qualification} • {doctor.specialty}
+                <div className="flex items-baseline justify-between gap-2">
+                  <h2 className="text-lg font-bold text-[#0F2942]">
+                    {doctor.name}
+                  </h2>
+                  <span className="text-sm font-bold text-[#0F2942]">
+                    {doctor.consultationFee}
+                  </span>
+                </div>
+                <p className="text-xs font-semibold text-[#B85D43]">
+                  {doctor.specialty} · {doctor.experience}
                 </p>
-                <p className="mt-1 text-[13px] text-[#64748B]">
-                  Reg. No. {doctor.mmcNumber}
+                <p className="mt-1 text-xs text-[#64748B]">
+                  {doctor.qualification} · {doctor.mmcNumber}
+                </p>
+
+                <p className="mt-3 text-sm leading-relaxed text-[#0F2942]/75">
+                  {doctor.bio}
+                </p>
+
+                <p className="mt-3 text-xs text-[#0F2942]/65">
+                  {doctor.schedule} · {doctor.languages.join(', ')}
                 </p>
               </div>
 
@@ -115,7 +156,7 @@ export const DoctorsPage: React.FC<DoctorsPageProps> = ({
                   e.preventDefault();
                   onNavigate('book', doctor.slug);
                 }}
-                className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-[#0F2942] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0F2942]/90"
+                className="clinic-btn-primary mt-5 inline-flex w-full items-center justify-center rounded-md bg-[#0F2942] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0F2942]/90"
               >
                 Book Appointment →
               </a>

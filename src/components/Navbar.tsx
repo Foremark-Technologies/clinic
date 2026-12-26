@@ -86,12 +86,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 <span className="relative inline-flex items-center">
                   {item.label[language]}
-                  {isActive && (
-                    <span
-                      className="absolute -bottom-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#B85D43]"
-                      aria-hidden="true"
-                    />
-                  )}
+                  <span
+                    className={`absolute -bottom-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#B85D43] transition-all duration-200 ${
+                      isActive
+                        ? 'scale-100 opacity-100'
+                        : 'scale-0 opacity-0 group-hover:scale-75 group-hover:opacity-60'
+                    }`}
+                    aria-hidden="true"
+                  />
                 </span>
               </button>
             );
@@ -129,7 +131,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onOpenLogin}
-            className="cursor-pointer rounded-md border border-[#E5E0D8] bg-white px-3.5 py-2 text-sm font-medium text-[#0F2942] transition-colors hover:border-[#0F2942]/30"
+            className="clinic-btn-secondary cursor-pointer rounded-md border border-[#E5E0D8] bg-white px-3.5 py-2 text-sm font-medium text-[#0F2942]"
           >
             {language === 'en' ? 'Log in' : language === 'mr' ? 'लॉग इन' : 'लॉग इन'}
           </button>
@@ -137,7 +139,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onOpenBooking}
-            className="cursor-pointer rounded-md bg-[#0F2942] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0F2942]/90"
+            className="clinic-btn-primary cursor-pointer rounded-md bg-[#0F2942] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0F2942]/90"
           >
             {language === 'en'
               ? 'Book an Appointment →'

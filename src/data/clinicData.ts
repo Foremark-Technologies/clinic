@@ -1,4 +1,14 @@
-import { Doctor, Language, PageId, PatientRight, RateItem, TrilingualText } from '../types';
+import {
+  ClinicDepartment,
+  ClinicFaq,
+  ClinicTestimonial,
+  Doctor,
+  Language,
+  PageId,
+  PatientRight,
+  RateItem,
+  TrilingualText,
+} from '../types';
 
 export const NAV_ITEMS: { id: PageId; label: TrilingualText }[] = [
   { id: 'home', label: { en: 'Home', mr: 'मुख्यपृष्ठ', hi: 'होम' } },
@@ -25,14 +35,43 @@ export const CLINIC_REGISTRATION = {
   medicalDirector: 'Dr. Ananya Deshmukh (MMC-2011/04/1842)',
 };
 
+export const CLINIC_CONTACT = {
+  phone: '+91 712 254 8900',
+  emergencyPhone: '+91 712 254 8911',
+  email: 'care@carelyclinic.in',
+  hours: 'Mon–Sun · 08:30 AM – 08:30 PM',
+  telehealthHours: '24/7 On-Call Video Triage',
+  landmark: 'Opposite Kasturchand Park, Civil Lines, Nagpur',
+};
+
 export const DOCTORS: Doctor[] = [
+  {
+    slug: 'ananya-deshmukh',
+    name: 'Dr. Ananya Deshmukh',
+    qualification: 'MBBS, MD Internal Medicine',
+    specialty: 'General Physician',
+    mmcNumber: 'MMC-2011/04/1842',
+    photo: '/images/dr-ananya-deshmukh.jpg',
+    experience: '15+ Years',
+    languages: ['English', 'मराठी', 'हिंदी'],
+    schedule: 'Mon–Sat · 09:00 AM – 01:30 PM',
+    consultationFee: '₹500',
+    bio: 'Medical Director at Carely specialising in preventive health, diabetes, thyroid care, and chronic lifestyle medicine.',
+    focusAreas: ['Preventive Checkups', 'Diabetes & BP', 'Fever & Infections', 'Thyroid Care'],
+  },
   {
     slug: 'sara-khan',
     name: 'Dr. Sara Khan',
     qualification: 'MBBS, MD Cardiology',
     specialty: 'Cardiologist',
     mmcNumber: 'MMC-2014/05/4821',
-    photo: '/images/dr-sara-khan.svg',
+    photo: '/images/dr-sara-khan.jpg',
+    experience: '12+ Years',
+    languages: ['English', 'हिंदी', 'मराठी'],
+    schedule: 'Mon–Sat · 10:00 AM – 02:30 PM',
+    consultationFee: '₹800',
+    bio: 'Non-invasive cardiologist focused on hypertension management, ECG screening, lipid risk, and cardiac rehabilitation.',
+    focusAreas: ['ECG & Echo Review', 'Hypertension', 'Lipid & Heart Risk', 'Chest Pain Evaluation'],
   },
   {
     slug: 'david-chen',
@@ -40,7 +79,13 @@ export const DOCTORS: Doctor[] = [
     qualification: 'MBBS, MD Pediatrics',
     specialty: 'Pediatrician',
     mmcNumber: 'MMC-2016/08/3190',
-    photo: '/images/dr-david-chen.svg',
+    photo: '/images/dr-david-chen.jpg',
+    experience: '10+ Years',
+    languages: ['English', 'हिंदी'],
+    schedule: 'Mon–Sun · 04:00 PM – 08:00 PM',
+    consultationFee: '₹800',
+    bio: 'Child and adolescent specialist offering immunization schedules, growth monitoring, and gentle acute pediatric care.',
+    focusAreas: ['Childhood Vaccines', 'Growth & Nutrition', 'Pediatric Allergies', 'Newborn Follow-up'],
   },
   {
     slug: 'priya-patel',
@@ -48,7 +93,13 @@ export const DOCTORS: Doctor[] = [
     qualification: 'MBBS, MD Dermatology',
     specialty: 'Dermatologist',
     mmcNumber: 'MMC-2018/02/6104',
-    photo: '/images/dr-priya-patel.svg',
+    photo: '/images/dr-priya-patel.jpg',
+    experience: '8+ Years',
+    languages: ['English', 'मराठी', 'हिंदी'],
+    schedule: 'Tue–Sun · 11:00 AM – 05:00 PM',
+    consultationFee: '₹800',
+    bio: 'Clinical dermatologist treating eczema, acne, hair & scalp disorders, and evidence-based skin screenings.',
+    focusAreas: ['Clinical Acne Care', 'Eczema & Psoriasis', 'Hair & Scalp Health', 'Skin Allergy Testing'],
   },
 ];
 
@@ -303,5 +354,150 @@ export const PATIENTS_RIGHTS_CHARTER: PatientRight[] = [
       mr: 'क्लिनिक तक्रार निवारण अधिकाऱ्यांकडे अभिप्राय किंवा तक्रार नोंदवण्याची आणि वेळेत लेखी उत्तर मिळण्याची सोय.',
       hi: 'क्लिनिक शिकायत निवारण अधिकारी के समक्ष शिकायत दर्ज करने और समयबद्ध लिखित समाधान पाने का अधिकार।',
     },
+  },
+];
+
+export const CLINIC_DEPARTMENTS: ClinicDepartment[] = [
+  {
+    id: 'general-opd',
+    title: 'General & Family Medicine',
+    subtitle: 'OPD-01 · Everyday Primary Care',
+    description:
+      'Unhurried 20–30 minute consultations for acute fevers, infections, blood pressure, diabetes, and holistic family health.',
+    fee: '₹500',
+    duration: '20–30 min',
+    highlights: [
+      'Same-day walk-in & scheduled slots',
+      'Digital prescription & care summary',
+      'Follow-up visit within 7 days at ₹300',
+    ],
+  },
+  {
+    id: 'cardiology',
+    title: 'Cardiology & ECG Screening',
+    subtitle: 'OPD-02 / CARD-01 · Heart Health',
+    description:
+      'Preventive cardiac evaluations, hypertension management, 12-lead ECG interpretation, and post-hospitalization follow-ups.',
+    fee: '₹800',
+    duration: '30 min',
+    highlights: [
+      'On-site 12-lead ECG (₹600)',
+      'Lipid & cardiovascular risk profiling',
+      'Medication & lifestyle plan',
+    ],
+  },
+  {
+    id: 'pediatrics',
+    title: 'Pediatrics & Immunizations',
+    subtitle: 'OPD-02 · Infants to Adolescents',
+    description:
+      'Child-friendly consultations covering growth milestones, IAP-recommended vaccinations, nutrition, and seasonal illnesses.',
+    fee: '₹800',
+    duration: '25–30 min',
+    highlights: [
+      'Digital vaccination tracker',
+      'Evening clinic hours until 8:00 PM',
+      'Dedicated calm waiting area',
+    ],
+  },
+  {
+    id: 'dermatology',
+    title: 'Clinical Dermatology',
+    subtitle: 'OPD-02 · Skin, Hair & Allergy',
+    description:
+      'Evidence-based diagnosis and treatment for chronic skin conditions, rashes, hair fall, and pediatric dermatology.',
+    fee: '₹800',
+    duration: '25 min',
+    highlights: [
+      'Patch & allergy assessment',
+      'Generic-first prescription options',
+      'Clear written regimen in EN/MR/HI',
+    ],
+  },
+  {
+    id: 'diagnostics',
+    title: 'In-House Lab & Digital X-Ray',
+    subtitle: 'LAB-01 / RAD-01 · Same-Day Results',
+    description:
+      'NABL-aligned sample collection, Complete Blood Count (CBC), metabolic panels, and low-dose digital X-Ray without travelling across town.',
+    fee: 'From ₹350',
+    duration: '15 min',
+    highlights: [
+      'CBC reports within 4 hours',
+      'Digital reports on WhatsApp & portal',
+      'Zero hidden collection surcharges',
+    ],
+  },
+  {
+    id: 'preventive',
+    title: 'Preventive Health Packages',
+    subtitle: 'PREV-01 · Annual Wellness',
+    description:
+      'Curated annual screening combining CBC, blood sugar, lipid profile, ECG, and a full physician review in a single morning visit.',
+    fee: '₹2,400',
+    duration: '60 min',
+    highlights: [
+      'Fasting morning slots from 8:30 AM',
+      'Doctor review included in package',
+      'Printed & digital health dossier',
+    ],
+  },
+];
+
+export const CLINIC_TESTIMONIALS: ClinicTestimonial[] = [
+  {
+    id: 't1',
+    patientName: 'Meera Kulkarni',
+    visitType: 'Cardiology & ECG',
+    quote:
+      'Dr. Sara Khan explained every line of my ECG in Marathi and gave me a written fee estimate before any test. Truly calming experience.',
+    rating: 5,
+    date: 'Dec 2026',
+  },
+  {
+    id: 't2',
+    patientName: 'Rohan & Neha Deshpande',
+    visitType: 'Pediatrics',
+    quote:
+      'Evening slots with Dr. David Chen mean we never have to pull our son out of school. Zero waiting chaos and very gentle staff.',
+    rating: 5,
+    date: 'Nov 2026',
+  },
+  {
+    id: 't3',
+    patientName: 'Farhan Siddiqui',
+    visitType: 'Annual Health Checkup',
+    quote:
+      'Completed my fasting blood work, X-Ray, and consultation with Dr. Ananya within 75 minutes. Transparent ₹2,400 bill with no surprises.',
+    rating: 5,
+    date: 'Nov 2026',
+  },
+];
+
+export const CLINIC_FAQS: ClinicFaq[] = [
+  {
+    question: 'Do I need an advance deposit to book an appointment?',
+    answer:
+      'No. You can reserve your in-clinic or telehealth slot online with zero advance deposit. You pay at the clinic desk or via UPI after your consultation, with an itemised Clause 11(1) receipt.',
+  },
+  {
+    question: 'Are walk-in patients accepted without prior booking?',
+    answer:
+      'Yes, walk-in patients are welcome daily from 08:30 AM to 08:30 PM. Emergency stabilization is provided immediately. Booking online simply guarantees your preferred time slot with minimal wait.',
+  },
+  {
+    question: 'How quickly will I receive my lab and ECG reports?',
+    answer:
+      'ECG printouts are handed over immediately after the test. Routine blood work (like CBC) is shared digitally within 4 hours, and Digital X-Ray films are ready in 20 minutes.',
+  },
+  {
+    question: 'Can I request prescriptions and bills in Marathi or Hindi?',
+    answer:
+      'Yes. Our care desk, doctors, rate charts, and Patients’ Rights Charter are available in English, मराठी, and हिंदी.',
+  },
+  {
+    question: 'What is included in the ₹300 Follow-up Visit?',
+    answer:
+      'Any follow-up review with the same specialist within 7 days of your initial consultation—such as reviewing ordered lab reports or adjusting medication—is billed at ₹300.',
   },
 ];

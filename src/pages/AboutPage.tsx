@@ -1,5 +1,16 @@
 import React from 'react';
-import { ArrowRight, Clock, HeartHandshake, Receipt } from 'lucide-react';
+import {
+  Accessibility,
+  ArrowRight,
+  Clock,
+  HeartHandshake,
+  Mail,
+  MapPin,
+  PhoneCall,
+  Receipt,
+  ShieldCheck,
+} from 'lucide-react';
+import { CLINIC_CONTACT, CLINIC_REGISTRATION } from '../data/clinicData';
 import { PageId } from '../types';
 
 interface AboutPageProps {
@@ -27,18 +38,35 @@ const VALUES = [
   },
 ];
 
+const AMENITIES = [
+  {
+    icon: Accessibility,
+    title: 'Step-Free & Wheelchair Friendly',
+    detail: 'Ground-floor access, wide corridors, and priority seating for senior citizens.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Infection-Controlled Suites',
+    detail: 'HEPA-filtered consultation rooms and strict clinical sterilization protocols.',
+  },
+  {
+    icon: Receipt,
+    title: 'UPI, Card & Cash Accepted',
+    detail: 'Instant digital and printed Clause 11(1) itemised receipts for insurance claims.',
+  },
+];
+
 export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
       {/* 2-Column Hero Section */}
       <section className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#B85D43]/30 bg-[#B85D43]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#B85D43]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#B85D43]" />
-            ABOUT CARELY
-          </span>
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#B85D43]">
+            About Carely
+          </p>
 
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-[#0F2942] sm:text-4xl lg:text-5xl lg:leading-[1.08]">
+          <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#0F2942] sm:text-4xl lg:text-5xl lg:leading-[1.08]">
             Making Healthcare Compassionate &amp; Transparent.
           </h1>
 
@@ -53,17 +81,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             <button
               type="button"
               onClick={() => onNavigate('doctors')}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#0F2942] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0F2942]/90"
+              className="clinic-btn-primary inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#0F2942] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0F2942]/90"
             >
               Meet Our Doctors
               <ArrowRight className="h-4 w-4" />
             </button>
             <button
               type="button"
-              onClick={() => onNavigate('doctors')}
-              className="cursor-pointer rounded-md border border-[#E5E0D8] bg-white px-5 py-2.5 text-sm font-semibold text-[#0F2942] transition-colors hover:border-[#0F2942]/30"
+              onClick={() => onNavigate('rights')}
+              className="clinic-btn-secondary cursor-pointer rounded-md border border-[#E5E0D8] bg-white px-5 py-2.5 text-sm font-semibold text-[#0F2942]"
             >
-              View Clinic Credentials
+              Patients&apos; Rights Charter
             </button>
           </div>
 
@@ -84,11 +112,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        <div>
+        <div className="group overflow-hidden rounded-[16px] border border-[#E5E0D8] bg-white">
           <img
             src="/images/reception.jpg"
             alt="Carely Health Clinic reception lobby"
-            className="aspect-[16/10] w-full rounded-[16px] border border-[#E5E0D8] object-cover"
+            className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
         </div>
       </section>
@@ -100,9 +128,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           return (
             <div
               key={val.title}
-              className="rounded-xl border border-[#E5E0D8] bg-white p-6"
+              className="clinic-card group rounded-xl border border-[#E5E0D8] bg-white p-6"
             >
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E5E0D8] bg-[#FAF7F2] text-[#B85D43]">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E5E0D8] bg-[#FAF7F2] text-[#B85D43] transition-colors duration-200 group-hover:border-[#B85D43] group-hover:bg-[#B85D43] group-hover:text-white">
                 <Icon className="h-5 w-5 stroke-[1.75]" />
               </div>
               <h2 className="mt-4 text-lg font-bold text-[#0F2942]">
@@ -114,6 +142,108 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             </div>
           );
         })}
+      </section>
+
+      {/* Visit Us & Clinic Amenities */}
+      <section className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="rounded-2xl border border-[#E5E0D8] bg-white p-6 sm:p-8 lg:col-span-7">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#B85D43]">
+            Visit Our Clinic
+          </span>
+          <h2 className="mt-2 text-2xl font-bold text-[#0F2942]">
+            Location, Hours &amp; Care Desk
+          </h2>
+          <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div className="flex items-start gap-3">
+              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#B85D43]" />
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#0F2942]/60">
+                  Address
+                </p>
+                <p className="mt-1 text-sm font-medium text-[#0F2942]">
+                  {CLINIC_REGISTRATION.address}
+                </p>
+                <p className="mt-0.5 text-xs text-[#0F2942]/65">
+                  {CLINIC_CONTACT.landmark}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#B85D43]" />
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#0F2942]/60">
+                  OPD Hours
+                </p>
+                <p className="mt-1 text-sm font-medium text-[#0F2942]">
+                  {CLINIC_CONTACT.hours}
+                </p>
+                <p className="mt-0.5 text-xs text-[#0F2942]/65">
+                  {CLINIC_CONTACT.telehealthHours}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <PhoneCall className="mt-0.5 h-5 w-5 shrink-0 text-[#B85D43]" />
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#0F2942]/60">
+                  Phone &amp; Triage
+                </p>
+                <p className="mt-1 text-sm font-medium text-[#0F2942]">
+                  {CLINIC_CONTACT.phone}
+                </p>
+                <p className="mt-0.5 text-xs text-[#0F2942]/65">
+                  Urgent: {CLINIC_CONTACT.emergencyPhone}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#B85D43]" />
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#0F2942]/60">
+                  Email &amp; Medical Director
+                </p>
+                <p className="mt-1 text-sm font-medium text-[#0F2942]">
+                  {CLINIC_CONTACT.email}
+                </p>
+                <p className="mt-0.5 text-xs text-[#0F2942]/65">
+                  {CLINIC_REGISTRATION.medicalDirector}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-[#E5E0D8] bg-white p-6 sm:p-8 lg:col-span-5">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#B85D43]">
+            Clinic Standards
+          </span>
+          <h2 className="mt-2 text-xl font-bold text-[#0F2942]">
+            Patient Amenities
+          </h2>
+          <div className="mt-5 space-y-4">
+            {AMENITIES.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.title} className="flex items-start gap-3">
+                  <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#E5E0D8] bg-[#FAF7F2] text-[#B85D43]">
+                    <Icon className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-[#0F2942]">
+                      {item.title}
+                    </p>
+                    <p className="text-xs leading-relaxed text-[#0F2942]/70">
+                      {item.detail}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </section>
     </div>
   );

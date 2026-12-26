@@ -32,6 +32,58 @@
   }
 }
 
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+@layer components {
+  .clinic-card {
+    transition:
+      transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 260ms ease;
+  }
+
+  .clinic-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(184, 93, 67, 0.45);
+    box-shadow: 0 16px 34px -14px rgba(15, 41, 66, 0.14);
+  }
+
+  .clinic-btn-primary {
+    transition:
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .clinic-btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px -10px rgba(15, 41, 66, 0.45);
+  }
+
+  .clinic-btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .clinic-btn-secondary {
+    transition:
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 200ms ease,
+      background-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .clinic-btn-secondary:hover {
+    transform: translateY(-1px);
+    border-color: rgba(15, 41, 66, 0.35);
+    box-shadow: 0 8px 18px -12px rgba(15, 41, 66, 0.18);
+  }
+}
+
 @media print {
   @page {
     size: A4;

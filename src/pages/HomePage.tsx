@@ -1,183 +1,305 @@
 import React, { useState } from 'react';
 import {
   ArrowRight,
-  CalendarCheck,
-  Headset,
-  Lock,
+  ChevronDown,
+  Clock,
+  MapPin,
+  PhoneCall,
   Play,
-  ShieldCheck,
-  Star,
   X,
 } from 'lucide-react';
+import {
+  CLINIC_CONTACT,
+  CLINIC_DEPARTMENTS,
+  CLINIC_FAQS,
+  CLINIC_TESTIMONIALS,
+  DOCTORS,
+} from '../data/clinicData';
 import { PageId } from '../types';
 
 interface HomePageProps {
   onNavigate: (page: PageId, doctorSlug?: string) => void;
 }
 
-const FEATURES = [
-  {
-    icon: ShieldCheck,
-    title: 'Board-Certified Doctors',
-    description: 'MMC-registered specialists.',
-  },
-  {
-    icon: Headset,
-    title: '24/7 Patient Support',
-    description: 'EN, मराठी & हिंदी care desk.',
-  },
-  {
-    icon: Lock,
-    title: 'Secure & Confidential',
-    description: 'Encrypted digital records.',
-  },
-  {
-    icon: CalendarCheck,
-    title: 'Easy Online Scheduling',
-    description: 'Same-day clinic or video.',
-  },
-];
-
-const AVATARS = [
-  { initials: 'AS', bg: 'bg-[#0F2942] text-white' },
-  { initials: 'RK', bg: 'bg-[#B85D43] text-white' },
-  { initials: 'MP', bg: 'bg-[#E5E0D8] text-[#0F2942]' },
-];
-
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const [videoOpen, setVideoOpen] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      {/* Compact 2-Column Hero Grid */}
-      <section className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-        {/* Left Column (~50%) */}
-        <div className="flex flex-col items-start lg:col-span-6">
-          <span className="mb-4 inline-flex items-center rounded-full border border-[#B85D43]/30 bg-[#B85D43]/10 px-3 py-1 text-xs font-semibold tracking-wide text-[#B85D43]">
-            Better Care. Brighter Tomorrows.
-          </span>
+    <div>
+      {/* Hero */}
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="flex flex-col items-start gap-5 lg:col-span-6">
+            <h1 className="text-4xl font-bold leading-[1.08] tracking-tight text-[#0F2942] sm:text-5xl">
+              Healthcare Made Human.
+            </h1>
 
-          <h1
-            className="mb-4"
-            style={{
-              fontFamily: "'Inter', sans-serif",
-              fontWeight: 700,
-              color: '#0F2942',
-              fontSize: 'clamp(3rem, 5.2vw, 4.75rem)',
-              lineHeight: 1.02,
-              letterSpacing: '-0.03em',
-            }}
-          >
-            <span>Healthcare</span>
-            <br />
-            <span>Made Human.</span>
-          </h1>
+            <p className="max-w-lg text-base leading-relaxed text-[#0F2942]/75">
+              Unhurried outpatient care with MMC-registered specialists,
+              transparent INR fees, and support in English, मराठी, and हिंदी.
+            </p>
 
-          <p className="mb-6 max-w-xl text-base leading-relaxed text-[#0F2942]/75 md:text-lg">
-            Accessible, compassionate, and personalized care for you and your
-            family. Connect with verified medical experts in person or online.
-          </p>
-
-          <div className="mb-5 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => onNavigate('book')}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#0F2942] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0F2942]/90"
-            >
-              Book an Appointment
-              <ArrowRight className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setVideoOpen(true)}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#E5E0D8] bg-white px-5 py-2.5 text-sm font-semibold text-[#0F2942] transition-colors hover:border-[#0F2942]/30"
-            >
-              <Play className="h-3.5 w-3.5 fill-[#B85D43] text-[#B85D43]" />
-              Watch Our Video
-            </button>
-          </div>
-
-          {/* Inline Trust Row (3 overlapping avatars + text, no border box) */}
-          <div className="mb-6 flex items-center gap-3">
-            <div className="flex -space-x-2">
-              {AVATARS.map((av) => (
-                <span
-                  key={av.initials}
-                  className={`inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#FAF7F2] text-[10px] font-bold ${av.bg}`}
-                >
-                  {av.initials}
-                </span>
-              ))}
-            </div>
-            <div className="flex items-center gap-1.5 text-xs font-medium text-[#0F2942]/80 sm:text-sm">
-              <span>20,000+ Happy Patients</span>
-              <span className="text-[#0F2942]/40">•</span>
-              <Star className="h-3.5 w-3.5 fill-[#B85D43] text-[#B85D43]" />
-              <span className="font-semibold text-[#0F2942]">4.9 Rating</span>
+            <div className="flex flex-wrap items-center gap-3.5 pt-1">
+              <button
+                type="button"
+                onClick={() => onNavigate('book')}
+                className="clinic-btn-primary inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#0F2942] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0F2942]/90"
+              >
+                Book an Appointment
+                <ArrowRight className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setVideoOpen(true)}
+                className="clinic-btn-secondary inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#E5E0D8] bg-white px-5 py-3 text-sm font-semibold text-[#0F2942]"
+              >
+                <Play className="h-3.5 w-3.5 fill-[#B85D43] text-[#B85D43]" />
+                Inside the Clinic
+              </button>
             </div>
           </div>
 
-          {/* Compact 4-Column Horizontal Feature Row (Icon + Title only) */}
-          <div className="grid w-full grid-cols-2 gap-3.5 sm:grid-cols-4">
-            {FEATURES.map((feature) => {
-              const Icon = feature.icon;
-              return (
-                <div
-                  key={feature.title}
-                  className="rounded-xl border border-[#E5E0D8] bg-white px-3 py-4"
-                >
-                  <div className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#E5E0D8] bg-[#FAF7F2] text-[#B85D43]">
-                    <Icon className="h-4 w-4 stroke-[1.75]" />
-                  </div>
-                  <h2 className="mt-2.5 text-xs font-bold leading-snug text-[#0F2942]">
-                    {feature.title}
-                  </h2>
-                </div>
-              );
-            })}
+          {/* Right Photo */}
+          <div className="group relative overflow-hidden rounded-2xl border border-[#E5E0D8] bg-white lg:col-span-6">
+            <img
+              src="/images/consultation.jpg"
+              alt="Doctor consulting with a patient at Carely Health Clinic"
+              className="h-[380px] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] sm:h-[440px]"
+            />
+
+            <div className="absolute right-4 bottom-4 w-[240px] rounded-xl border border-[#E5E0D8] bg-white/95 p-4 backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-1">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#B85D43]">
+                Next Available Slot
+              </p>
+              <p className="mt-1 text-sm font-bold text-[#0F2942]">
+                Dr. Sara Khan
+              </p>
+              <p className="text-xs text-[#0F2942]/70">
+                Cardiologist · Today, 10:30 AM
+              </p>
+              <button
+                type="button"
+                onClick={() => onNavigate('book', 'sara-khan')}
+                className="clinic-btn-primary mt-3 inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-md bg-[#0F2942] px-3 py-2 text-xs font-semibold text-white hover:bg-[#0F2942]/90"
+              >
+                Book Slot
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* Right Column (~50%): Photo with Overlays */}
-        <div className="relative overflow-hidden rounded-2xl border border-[#E5E0D8] bg-white lg:col-span-6">
-          <img
-            src="/images/consultation.jpg"
-            alt="Doctor consulting with a patient at Carely Health Clinic"
-            className="h-[380px] w-full object-cover sm:h-[440px]"
-          />
-
-          {/* Subtle 5.0 Rating Quote Pill (bottom-left) */}
-          <div className="absolute bottom-4 left-4 max-w-[210px] rounded-lg border border-[#E5E0D8] bg-white/90 px-3 py-2 backdrop-blur-sm">
-            <div className="flex items-center gap-1 text-xs font-bold text-[#0F2942]">
-              <Star className="h-3.5 w-3.5 fill-[#B85D43] text-[#B85D43]" />
-              <span>5.0</span>
-              <span className="font-normal text-[#0F2942]/60">Patient Review</span>
+      {/* Quiet Info Strip */}
+      <section className="border-y border-[#E5E0D8] bg-white">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-[#E5E0D8] px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6">
+          <div className="flex items-center gap-3.5 py-5 sm:pr-6">
+            <Clock className="h-5 w-5 shrink-0 text-[#B85D43]" />
+            <div>
+              <p className="text-sm font-bold text-[#0F2942]">
+                {CLINIC_CONTACT.hours}
+              </p>
+              <p className="text-xs text-[#0F2942]/65">
+                Walk-ins &amp; scheduled visits
+              </p>
             </div>
-            <p className="mt-0.5 text-[11px] leading-snug text-[#0F2942]/80">
-              &ldquo;Clear, unhurried care and zero surprise fees.&rdquo;
-            </p>
           </div>
 
-          {/* Compact "Your Next Appointment" Card (bottom-right) */}
-          <div className="absolute right-4 bottom-4 w-[225px] rounded-lg border border-[#E5E0D8] bg-white p-3.5">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#B85D43]">
-              Your Next Appointment
-            </span>
-            <p className="mt-1 text-sm font-bold text-[#0F2942]">
-              Dr. Sara Khan
+          <div className="flex items-center gap-3.5 py-5 sm:px-6">
+            <PhoneCall className="h-5 w-5 shrink-0 text-[#B85D43]" />
+            <div>
+              <p className="text-sm font-bold text-[#0F2942]">
+                {CLINIC_CONTACT.phone}
+              </p>
+              <p className="text-xs text-[#0F2942]/65">
+                Care desk in EN, मराठी &amp; हिंदी
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3.5 py-5 sm:pl-6">
+            <MapPin className="h-5 w-5 shrink-0 text-[#B85D43]" />
+            <div>
+              <p className="text-sm font-bold text-[#0F2942]">
+                24, Civil Lines, Nagpur
+              </p>
+              <p className="text-xs text-[#0F2942]/65">
+                {CLINIC_CONTACT.landmark}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Departments & Transparent Rates */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <h2 className="text-2xl font-bold text-[#0F2942] sm:text-3xl">
+              Departments &amp; Outpatient Care
+            </h2>
+            <p className="mt-2 max-w-xl text-sm text-[#0F2942]/70">
+              Standardized Clause 11(1) INR fees published upfront—no hidden
+              charges.
             </p>
-            <p className="text-[11px] text-[#0F2942]/70">Cardiologist</p>
-            <p className="mt-1 text-[11px] font-medium text-[#0F2942]/80">
-              Mon, 12 Sep • 10:00 AM
-            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('rates')}
+            className="cursor-pointer text-sm font-semibold text-[#B85D43] hover:underline"
+          >
+            View full rate list →
+          </button>
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {CLINIC_DEPARTMENTS.map((dept) => (
+            <article
+              key={dept.id}
+              onClick={() => onNavigate('book')}
+              className="clinic-card group flex cursor-pointer flex-col justify-between rounded-xl border border-[#E5E0D8] bg-white p-6"
+            >
+              <div>
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="text-base font-bold text-[#0F2942] transition-colors group-hover:text-[#B85D43]">
+                    {dept.title}
+                  </h3>
+                  <span className="shrink-0 text-sm font-bold text-[#0F2942]">
+                    {dept.fee}
+                  </span>
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-[#0F2942]/70">
+                  {dept.description}
+                </p>
+              </div>
+              <p className="mt-5 text-xs font-semibold text-[#B85D43] transition-transform duration-200 group-hover:translate-x-1">
+                Book consultation →
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Our Doctors */}
+      <section className="border-y border-[#E5E0D8] bg-white py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <h2 className="text-2xl font-bold text-[#0F2942] sm:text-3xl">
+                Our Doctors
+              </h2>
+              <p className="mt-2 text-sm text-[#0F2942]/70">
+                Experienced, Maharashtra Medical Council registered physicians.
+              </p>
+            </div>
             <button
               type="button"
-              onClick={() => onNavigate('book', 'sara-khan')}
-              className="mt-2.5 inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-md bg-[#0F2942] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0F2942]/90"
+              onClick={() => onNavigate('doctors')}
+              className="cursor-pointer text-sm font-semibold text-[#B85D43] hover:underline"
             >
-              Confirm Appointment
-              <ArrowRight className="h-3.5 w-3.5" />
+              Full medical directory →
             </button>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {DOCTORS.map((doc) => (
+              <article
+                key={doc.slug}
+                className="clinic-card group flex flex-col justify-between rounded-2xl border border-[#E5E0D8] bg-[#FAF7F2] p-4"
+              >
+                <div>
+                  <div className="overflow-hidden rounded-xl border border-[#E5E0D8] bg-white">
+                    <img
+                      src={doc.photo}
+                      alt={doc.name}
+                      className="aspect-[4/3] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <h3 className="mt-4 text-base font-bold text-[#0F2942]">
+                    {doc.name}
+                  </h3>
+                  <p className="text-xs font-medium text-[#B85D43]">
+                    {doc.specialty}
+                  </p>
+                  <p className="mt-1 text-xs text-[#0F2942]/65">
+                    {doc.qualification} · {doc.consultationFee}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => onNavigate('book', doc.slug)}
+                  className="clinic-btn-primary mt-4 inline-flex w-full cursor-pointer items-center justify-center rounded-md bg-[#0F2942] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F2942]/90"
+                >
+                  Book Appointment
+                </button>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Patient Stories & Questions */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <h2 className="text-2xl font-bold text-[#0F2942]">
+              What Patients Say
+            </h2>
+            <div className="mt-6 space-y-4">
+              {CLINIC_TESTIMONIALS.slice(0, 2).map((review) => (
+                <article
+                  key={review.id}
+                  className="rounded-xl border border-[#E5E0D8] bg-white p-5"
+                >
+                  <p className="text-sm leading-relaxed text-[#0F2942]/85">
+                    &ldquo;{review.quote}&rdquo;
+                  </p>
+                  <p className="mt-3 text-xs font-semibold text-[#0F2942]">
+                    {review.patientName}{' '}
+                    <span className="font-normal text-[#0F2942]/60">
+                      · {review.visitType}
+                    </span>
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <h2 className="text-2xl font-bold text-[#0F2942]">
+              Common Questions
+            </h2>
+            <div className="mt-6 divide-y divide-[#E5E0D8] rounded-xl border border-[#E5E0D8] bg-white">
+              {CLINIC_FAQS.slice(0, 4).map((faq, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div key={faq.question}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
+                    >
+                      <span className="text-sm font-semibold text-[#0F2942]">
+                        {faq.question}
+                      </span>
+                      <ChevronDown
+                        className={`h-4 w-4 shrink-0 text-[#B85D43] transition-transform duration-200 ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-5 pb-4 text-sm leading-relaxed text-[#0F2942]/75">
+                        {faq.answer}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
@@ -185,7 +307,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       {/* Clinic Video Story Modal */}
       {videoOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F2942]/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F2942]/50 p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-label="Carely Clinic Overview Video"
@@ -193,12 +315,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <div className="w-full max-w-xl rounded-lg border border-[#E5E0D8] bg-[#FAF7F2] p-6">
             <div className="flex items-start justify-between border-b border-[#E5E0D8] pb-3">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#B85D43]">
-                  Clinic Walkthrough
-                </span>
-                <h3 className="mt-1 text-lg font-bold text-[#0F2942]">
+                <h3 className="text-lg font-bold text-[#0F2942]">
                   Inside Carely Health Clinic
                 </h3>
+                <p className="text-xs text-[#0F2942]/65">
+                  24, Civil Lines, Nagpur
+                </p>
               </div>
               <button
                 type="button"

@@ -143,8 +143,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language }) => {
         </div>
 
         <div className="mt-5 flex flex-col items-start justify-between gap-2 border-t border-white/10 pt-4 text-xs text-white/75 sm:flex-row sm:items-center">
-          <span>Trilingual Support: English | मराठी | हिंदी • © 2026 Carely.</span>
-          <span className="text-white/55">24, Civil Lines, Nagpur · Mon–Sun 08:30 – 20:30</span>
+          <span>Trilingual Support: English | मराठी | हिंदी • © 2026 Carely Health Clinic.</span>
+          <span className="text-white/60">
+            24, Civil Lines, Nagpur · Mon–Sun 08:30 – 20:30 · +91 712 254 8900
+          </span>
         </div>
       </div>
     </footer>
