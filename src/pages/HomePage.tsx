@@ -12,7 +12,7 @@ import {
   CLINIC_CONTACT,
   CLINIC_DEPARTMENTS,
   CLINIC_FAQS,
-  CLINIC_TESTIMONIALS,
+  CLINIC_REGISTRATION,
   DOCTORS,
 } from '../data/clinicData';
 import { PageId } from '../types';
@@ -62,33 +62,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* Right Photo */}
-          <div className="group relative overflow-hidden rounded-2xl border border-[#E5E0D8] bg-white lg:col-span-6">
+          {/* Right Photo (clean, unobstructed) */}
+          <div className="overflow-hidden rounded-lg border border-[#E5E0D8] bg-white lg:col-span-6">
             <img
               src="/images/consultation.jpg"
               alt="Doctor consulting with a patient at Carely Health Clinic"
-              className="h-[340px] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] sm:h-[380px]"
+              className="h-[340px] w-full object-cover sm:h-[380px]"
             />
-
-            <div className="absolute right-4 bottom-4 w-[240px] rounded-xl border border-[#E5E0D8] bg-white/95 p-4 backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-1">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#B85D43]">
-                Next Available Slot
-              </p>
-              <p className="mt-1 text-sm font-bold text-[#0F2942]">
-                Dr. Sara Khan
-              </p>
-              <p className="text-xs text-[#0F2942]/70">
-                Cardiologist · Today, 10:30 AM
-              </p>
-              <button
-                type="button"
-                onClick={() => onNavigate('book', 'sara-khan')}
-                className="clinic-btn-primary mt-3 inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-md bg-[#0F2942] px-3 py-2 text-xs font-semibold text-white hover:bg-[#0F2942]/90"
-              >
-                Book Slot
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
           </div>
         </div>
       </section>
@@ -155,24 +135,24 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </button>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {CLINIC_DEPARTMENTS.map((dept) => (
+        <div className="mt-8 grid grid-cols-1 divide-y divide-[#E5E0D8] border-y border-[#E5E0D8] bg-white md:grid-cols-2 md:divide-x md:divide-y-0">
+          {CLINIC_DEPARTMENTS.map((dept, index) => (
             <article
               key={dept.id}
               onClick={() => onNavigate('book')}
-              className="clinic-card group flex cursor-pointer flex-col justify-between rounded-xl border border-[#E5E0D8] bg-white p-6"
+              className={`group flex cursor-pointer items-start justify-between gap-4 p-6 transition-colors hover:bg-[#FAF7F2]/70 ${
+                index >= 2 ? 'md:border-t md:border-[#E5E0D8]' : ''
+              }`}
             >
               <div>
                 <h3 className="text-base font-bold text-[#0F2942] transition-colors group-hover:text-[#B85D43]">
                   {dept.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#0F2942]/70">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#0F2942]/70">
                   {dept.description}
                 </p>
               </div>
-              <p className="mt-5 text-xs font-semibold text-[#B85D43] transition-transform duration-200 group-hover:translate-x-1">
-                Book consultation →
-              </p>
+              <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-[#0F2942]/35 transition-all duration-200 group-hover:translate-x-1 group-hover:text-[#B85D43]" />
             </article>
           ))}
         </div>
@@ -237,34 +217,47 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* Patient Stories & Questions */}
+      {/* Clinic Standards & Questions */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-5">
             <h2 className="text-2xl font-bold text-[#0F2942]">
-              What Patients Say
+              Clinical Governance &amp; Transparency
             </h2>
-            <div className="mt-6 space-y-4">
-              {CLINIC_TESTIMONIALS.slice(0, 2).map((review) => (
-                <article
-                  key={review.id}
-                  className="rounded-xl border border-[#E5E0D8] bg-white p-5"
-                >
-                  <p className="text-sm leading-relaxed text-[#0F2942]/85">
-                    &ldquo;{review.quote}&rdquo;
-                  </p>
-                  <p className="mt-3 text-xs font-semibold text-[#0F2942]">
-                    {review.patientName}{' '}
-                    <span className="font-normal text-[#0F2942]/60">
-                      · {review.visitType}
-                    </span>
-                  </p>
-                </article>
-              ))}
-            </div>
+            <p className="mt-2 text-sm leading-relaxed text-[#0F2942]/70">
+              Carely operates in full compliance with Maharashtra Clinical
+              Establishments standards—ensuring published rates, written
+              consent, and itemised billing on every visit.
+            </p>
+            <dl className="mt-6 divide-y divide-[#E5E0D8] border-y border-[#E5E0D8] bg-white text-sm">
+              <div className="flex items-center justify-between px-4 py-3.5">
+                <dt className="text-[#0F2942]/65">Establishment Reg. No.</dt>
+                <dd className="font-mono font-semibold text-[#0F2942]">
+                  {CLINIC_REGISTRATION.registrationNumber}
+                </dd>
+              </div>
+              <div className="flex items-center justify-between px-4 py-3.5">
+                <dt className="text-[#0F2942]/65">Medical Director</dt>
+                <dd className="font-semibold text-[#0F2942]">
+                  Dr. Ananya Deshmukh
+                </dd>
+              </div>
+              <div className="flex items-center justify-between px-4 py-3.5">
+                <dt className="text-[#0F2942]/65">Patient Charter</dt>
+                <dd>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('rights')}
+                    className="cursor-pointer font-semibold text-[#B85D43] hover:underline"
+                  >
+                    11 Statutory Rights →
+                  </button>
+                </dd>
+              </div>
+            </dl>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-7">
             <h2 className="text-2xl font-bold text-[#0F2942]">
               Common Questions
             </h2>
