@@ -95,7 +95,6 @@ export function App() {
         language={language}
         onLanguageChange={setLanguage}
         onOpenBooking={() => handleNavigate('book')}
-        onOpenLogin={() => setLoginOpen(true)}
       />
 
       <main className="flex-1">
@@ -127,6 +126,7 @@ export function App() {
       </main>
 
       <Footer
+        onPatientLogin={() => setLoginOpen(true)}
         onNavigate={(page) => handleNavigate(page)}
         language={language}
       />

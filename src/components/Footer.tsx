@@ -3,11 +3,12 @@ import { CarelyLogo } from './Navbar';
 import { Language, PageId } from '../types';
 
 interface FooterProps {
+  onPatientLogin: () => void;
   onNavigate: (page: PageId) => void;
   language: Language;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate, language }) => {
+export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onPatientLogin }) => {
   const go = (page: PageId) => {
     onNavigate(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -100,6 +101,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language }) => {
                     className="cursor-pointer hover:text-white"
                   >
                     Consent Policy
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onClick={onPatientLogin} className="cursor-pointer hover:text-white">
+                    Patient login
                   </button>
                 </li>
               </ul>

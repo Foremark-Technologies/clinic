@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { LANGUAGE_LABELS, NAV_ITEMS } from '../data/clinicData';
 import { Language, PageId } from '../types';
+import { staffLogin } from '../staff';
 
 interface NavbarProps {
   currentPage: PageId;
@@ -9,7 +10,6 @@ interface NavbarProps {
   language: Language;
   onLanguageChange: (lang: Language) => void;
   onOpenBooking: () => void;
-  onOpenLogin: () => void;
 }
 
 export const CarelyLogo: React.FC<{ inverted?: boolean }> = ({ inverted = false }) => (
@@ -47,7 +47,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   language,
   onLanguageChange,
   onOpenBooking,
-  onOpenLogin,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -128,13 +127,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             })}
           </div>
 
-          <button
-            type="button"
-            onClick={onOpenLogin}
-            className="clinic-btn-secondary cursor-pointer rounded-md border border-[#E5E0D8] bg-white px-3.5 py-2 text-sm font-medium text-[#0F2942]"
+          <a
+            href={staffLogin}
+            className="clinic-btn-secondary cursor-pointer whitespace-nowrap rounded-md border border-[#E5E0D8] bg-white px-3.5 py-2 text-sm font-medium text-[#0F2942]"
           >
-            {language === 'en' ? 'Log in' : language === 'mr' ? 'लॉग इन' : 'लॉग इन'}
-          </button>
+            {language === 'en' ? 'Staff login' : language === 'mr' ? 'कर्मचारी लॉग इन' : 'स्टाफ लॉग इन'}
+          </a>
 
           <button
             type="button"
@@ -207,16 +205,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
 
             <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onOpenLogin();
-                }}
+              <a
+                href={staffLogin}
                 className="cursor-pointer rounded-md border border-[#E5E0D8] bg-white px-3 py-1.5 text-sm font-medium text-[#0F2942]"
               >
-                Log in
-              </button>
+                {language === 'en' ? 'Staff login' : language === 'mr' ? 'कर्मचारी लॉग इन' : 'स्टाफ लॉग इन'}
+              </a>
               <button
                 type="button"
                 onClick={() => {
