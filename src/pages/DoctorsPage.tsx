@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { FileText } from 'lucide-react';
 import { CLINIC_REGISTRATION, DOCTORS } from '../data/clinicData';
+import { DoctorPortrait } from '../components/DoctorPortrait';
 import { PageId } from '../types';
 
 interface DoctorsPageProps {
@@ -116,10 +117,10 @@ export const DoctorsPage: React.FC<DoctorsPageProps> = ({
             key={doctor.slug}
             className="clinic-card group flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:flex-row sm:gap-5"
           >
-            <div className="shrink-0 overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-background)] sm:w-44">
-              <img
+            <div className="shrink-0 overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-background)] sm:w-44 sm:self-stretch">
+              <DoctorPortrait
                 src={doctor.photo}
-                alt={doctor.name}
+                name={doctor.name}
                 className="aspect-[4/3] h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03] sm:aspect-auto"
               />
             </div>
