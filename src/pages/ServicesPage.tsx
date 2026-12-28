@@ -40,13 +40,13 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
       {/* Hero */}
       <section className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#B85D43]">
+          <p className="text-xs font-semibold uppercase text-[#B85D43]">
             Clinical Services
           </p>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#0F2942] sm:text-4xl lg:text-5xl lg:leading-[1.08]">
+          <h1 className="type-page-title mt-3 text-[#0F2942]">
             Expert Healthcare Tailored to You.
           </h1>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#0F2942]/75">
+          <p className="type-body mt-4 max-w-xl text-[#0F2942]/75">
             Consult board-certified specialists in person or online with
             upfront Clause 11(1) INR pricing.
           </p>
@@ -92,7 +92,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
                 <div className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#E5E0D8] bg-[#FAF7F2] text-[#B85D43] transition-colors duration-200 group-hover:border-[#B85D43] group-hover:bg-[#B85D43] group-hover:text-white">
                   <Icon className="h-5 w-5 stroke-[1.75]" />
                 </div>
-                <h2 className="mt-4 text-lg font-bold text-[#0F2942]">
+                <h2 className="type-card-title mt-4 text-[#0F2942]">
                   {card.title}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[#0F2942]/75">
@@ -113,7 +113,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
       <section className="mt-16 rounded-2xl border border-[#E5E0D8] bg-white p-6 sm:p-8">
         <div className="flex flex-col justify-between gap-2 border-b border-[#E5E0D8] pb-5 sm:flex-row sm:items-end">
           <div>
-            <h2 className="text-2xl font-bold text-[#0F2942]">
+            <h2 className="type-section-title text-[#0F2942]">
               Departments &amp; Diagnostics
             </h2>
             <p className="mt-1 text-sm text-[#0F2942]/70">
@@ -137,7 +137,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
               className="group flex cursor-pointer flex-col justify-between gap-3 py-5 transition-colors hover:bg-[#FAF7F2]/60 sm:flex-row sm:items-center sm:px-3"
             >
               <div className="max-w-2xl">
-                <h3 className="text-base font-bold text-[#0F2942] group-hover:text-[#B85D43]">
+                <h3 className="type-card-title text-[#0F2942] group-hover:text-[#B85D43]">
                   {dept.title}
                 </h3>
                 <p className="mt-1 text-sm text-[#0F2942]/70">

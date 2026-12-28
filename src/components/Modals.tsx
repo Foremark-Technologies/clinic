@@ -46,10 +46,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       <div className="w-full max-w-lg rounded-lg border border-[#E5E0D8] bg-[#FAF7F2] p-6">
         <div className="flex items-start justify-between border-b border-[#E5E0D8] pb-4">
           <div>
-            <span className="inline-block rounded-full border border-[#B85D43]/30 bg-[#B85D43]/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#B85D43]">
+            <span className="inline-block rounded-full border border-[#B85D43]/30 bg-[#B85D43]/10 px-2.5 py-0.5 text-xs font-semibold uppercase text-[#B85D43]">
               Outpatient Booking
             </span>
-            <h2 className="mt-2 text-xl font-bold text-[#0F2942]">
+            <h2 className="type-card-title mt-2 text-[#0F2942]">
               Book an Appointment
             </h2>
           </div>
@@ -66,7 +66,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         {submitted ? (
           <div className="py-6 text-center">
             <CheckCircle2 className="mx-auto h-10 w-10 text-[#B85D43]" />
-            <h3 className="mt-3 text-lg font-bold text-[#0F2942]">
+            <h3 className="type-card-title mt-3 text-[#0F2942]">
               Appointment Confirmed
             </h3>
             <p className="mt-2 text-sm text-[#0F2942]/75">
@@ -91,7 +91,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         ) : (
           <form onSubmit={handleSubmit} className="mt-5 space-y-4">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#0F2942]/70">
+              <label className="block text-xs font-semibold uppercase text-[#0F2942]/70">
                 Select Doctor
               </label>
               <select
@@ -109,7 +109,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#0F2942]/70">
+                <label className="block text-xs font-semibold uppercase text-[#0F2942]/70">
                   Preferred Date
                 </label>
                 <input
@@ -121,7 +121,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#0F2942]/70">
+                <label className="block text-xs font-semibold uppercase text-[#0F2942]/70">
                   Time Slot
                 </label>
                 <select
@@ -140,7 +140,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#0F2942]/70">
+                <label className="block text-xs font-semibold uppercase text-[#0F2942]/70">
                   Patient Full Name
                 </label>
                 <input
@@ -153,7 +153,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#0F2942]/70">
+                <label className="block text-xs font-semibold uppercase text-[#0F2942]/70">
                   Mobile Number
                 </label>
                 <input
@@ -204,10 +204,10 @@ export const LoginModal: React.FC<{ open: boolean; onClose: () => void }> = ({
       <div className="w-full max-w-md rounded-lg border border-[#E5E0D8] bg-[#FAF7F2] p-6">
         <div className="flex items-start justify-between border-b border-[#E5E0D8] pb-4">
           <div>
-            <span className="inline-block rounded-full border border-[#B85D43]/30 bg-[#B85D43]/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#B85D43]">
+            <span className="inline-block rounded-full border border-[#B85D43]/30 bg-[#B85D43]/10 px-2.5 py-0.5 text-xs font-semibold uppercase text-[#B85D43]">
               Patient Portal
             </span>
-            <h2 className="mt-2 text-xl font-bold text-[#0F2942]">
+            <h2 className="type-card-title mt-2 text-[#0F2942]">
               Sign in to Carely
             </h2>
           </div>
@@ -251,7 +251,7 @@ export const LoginModal: React.FC<{ open: boolean; onClose: () => void }> = ({
             className="mt-5 space-y-4"
           >
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#0F2942]/70">
+              <label className="block text-xs font-semibold uppercase text-[#0F2942]/70">
                 Registered Mobile Number or ABHA ID
               </label>
               <input
@@ -293,7 +293,7 @@ export const CertificateModal: React.FC<{ open: boolean; onClose: () => void }> 
         <div className="flex items-start justify-between border-b border-[#E5E0D8] pb-4">
           <div className="flex items-center gap-2.5">
             <FileCheck2 className="h-5 w-5 text-[#B85D43]" />
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#B85D43]">
+            <span className="text-xs font-semibold uppercase text-[#B85D43]">
               Official Establishment Record
             </span>
           </div>
@@ -308,10 +308,10 @@ export const CertificateModal: React.FC<{ open: boolean; onClose: () => void }> 
         </div>
 
         <div className="mt-5 rounded-md border border-[#E5E0D8] bg-[#FAF7F2] p-6">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#0F2942]/60">
+          <p className="text-xs font-semibold uppercase text-[#0F2942]/60">
             {CLINIC_REGISTRATION.registry}
           </p>
-          <h3 className="mt-1 text-2xl font-bold text-[#0F2942]">
+          <h3 className="type-section-title mt-1 text-[#0F2942]">
             Certificate of Clinical Registration
           </h3>
 

@@ -24,13 +24,13 @@ export const DoctorsPage: React.FC<DoctorsPageProps> = ({
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
       {/* Header */}
       <div className="max-w-2xl">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#B85D43]">
+        <p className="text-xs font-semibold uppercase text-[#B85D43]">
           Medical Directory
         </p>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#0F2942] sm:text-4xl lg:text-5xl lg:leading-[1.08]">
+        <h1 className="type-page-title mt-3 text-[#0F2942]">
           Our Doctors &amp; Clinic Registration.
         </h1>
-        <p className="mt-4 text-base leading-relaxed text-[#0F2942]/75">
+        <p className="type-body mt-4 text-[#0F2942]/75">
           Verified Maharashtra Medical Council practitioners and statutory
           clinical establishment registration.
         </p>
@@ -44,7 +44,7 @@ export const DoctorsPage: React.FC<DoctorsPageProps> = ({
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
           <div className="grid flex-1 grid-cols-1 divide-y divide-[#E5E0D8] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
             <div className="py-2 lg:py-0 lg:pr-5">
-              <span className="text-[11px] font-medium uppercase tracking-wider text-[#64748B]">
+              <span className="text-xs font-medium uppercase text-[#64748B]">
                 Clinic Name
               </span>
               <p className="mt-1 text-sm font-bold text-[#0F2942]">
@@ -52,15 +52,15 @@ export const DoctorsPage: React.FC<DoctorsPageProps> = ({
               </p>
             </div>
             <div className="py-2 lg:px-5 lg:py-0">
-              <span className="text-[11px] font-medium uppercase tracking-wider text-[#64748B]">
+              <span className="text-xs font-medium uppercase text-[#64748B]">
                 Registration No.
               </span>
-              <p className="mt-1 font-mono text-sm font-bold text-[#0F2942]">
+              <p className="type-data mt-1 text-sm font-bold text-[#0F2942]">
                 {CLINIC_REGISTRATION.registrationNumber}
               </p>
             </div>
             <div className="py-2 lg:px-5 lg:py-0">
-              <span className="text-[11px] font-medium uppercase tracking-wider text-[#64748B]">
+              <span className="text-xs font-medium uppercase text-[#64748B]">
                 Issuing Authority
               </span>
               <p className="mt-1 text-sm font-semibold text-[#0F2942]">
@@ -68,7 +68,7 @@ export const DoctorsPage: React.FC<DoctorsPageProps> = ({
               </p>
             </div>
             <div className="py-2 lg:px-5 lg:py-0">
-              <span className="text-[11px] font-medium uppercase tracking-wider text-[#64748B]">
+              <span className="text-xs font-medium uppercase text-[#64748B]">
                 Valid Through
               </span>
               <p className="mt-1 text-sm font-bold text-[#0F2942]">
@@ -127,7 +127,7 @@ export const DoctorsPage: React.FC<DoctorsPageProps> = ({
             <div className="mt-4 flex flex-1 flex-col justify-between sm:mt-0">
               <div>
                 <div className="flex items-baseline justify-between gap-2">
-                  <h2 className="text-lg font-bold text-[#0F2942]">
+                  <h2 className="type-card-title text-[#0F2942]">
                     {doctor.name}
                   </h2>
                   <span className="text-sm font-bold text-[#0F2942]">

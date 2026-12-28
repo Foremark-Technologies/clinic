@@ -62,15 +62,15 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
       {/* 2-Column Hero Section */}
       <section className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#B85D43]">
+          <p className="text-xs font-semibold uppercase text-[#B85D43]">
             About Carely
           </p>
 
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#0F2942] sm:text-4xl lg:text-5xl lg:leading-[1.08]">
+          <h1 className="type-page-title mt-3 text-[#0F2942]">
             Making Healthcare Compassionate &amp; Transparent.
           </h1>
 
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#0F2942]/75">
+          <p className="type-body mt-4 max-w-xl text-[#0F2942]/75">
             Carely was founded to bridge the gap between medical excellence and
             deeply personal care. We are committed to building an accessible,
             transparent healthcare ecosystem where patient outcomes and trust
@@ -133,7 +133,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E5E0D8] bg-[#FAF7F2] text-[#B85D43] transition-colors duration-200 group-hover:border-[#B85D43] group-hover:bg-[#B85D43] group-hover:text-white">
                 <Icon className="h-5 w-5 stroke-[1.75]" />
               </div>
-              <h2 className="mt-4 text-lg font-bold text-[#0F2942]">
+              <h2 className="type-card-title mt-4 text-[#0F2942]">
                 {val.title}
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[#0F2942]/75">
@@ -147,17 +147,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
       {/* Visit Us & Clinic Amenities */}
       <section className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="rounded-2xl border border-[#E5E0D8] bg-white p-6 sm:p-8 lg:col-span-7">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#B85D43]">
+          <span className="text-xs font-semibold uppercase text-[#B85D43]">
             Visit Our Clinic
           </span>
-          <h2 className="mt-2 text-2xl font-bold text-[#0F2942]">
+          <h2 className="type-section-title mt-2 text-[#0F2942]">
             Location, Hours &amp; Care Desk
           </h2>
           <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div className="flex items-start gap-3">
               <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#B85D43]" />
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#0F2942]/60">
+                <p className="text-xs font-semibold uppercase text-[#0F2942]/60">
                   Address
                 </p>
                 <p className="mt-1 text-sm font-medium text-[#0F2942]">
@@ -172,7 +172,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             <div className="flex items-start gap-3">
               <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#B85D43]" />
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#0F2942]/60">
+                <p className="text-xs font-semibold uppercase text-[#0F2942]/60">
                   OPD Hours
                 </p>
                 <p className="mt-1 text-sm font-medium text-[#0F2942]">
@@ -187,7 +187,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             <div className="flex items-start gap-3">
               <PhoneCall className="mt-0.5 h-5 w-5 shrink-0 text-[#B85D43]" />
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#0F2942]/60">
+                <p className="text-xs font-semibold uppercase text-[#0F2942]/60">
                   Phone &amp; Triage
                 </p>
                 <p className="mt-1 text-sm font-medium text-[#0F2942]">
@@ -202,7 +202,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             <div className="flex items-start gap-3">
               <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#B85D43]" />
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#0F2942]/60">
+                <p className="text-xs font-semibold uppercase text-[#0F2942]/60">
                   Email &amp; Medical Director
                 </p>
                 <p className="mt-1 text-sm font-medium text-[#0F2942]">
@@ -217,10 +217,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         </div>
 
         <div className="rounded-2xl border border-[#E5E0D8] bg-white p-6 sm:p-8 lg:col-span-5">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#B85D43]">
+          <span className="text-xs font-semibold uppercase text-[#B85D43]">
             Clinic Standards
           </span>
-          <h2 className="mt-2 text-xl font-bold text-[#0F2942]">
+          <h2 className="type-section-title mt-2 text-[#0F2942]">
             Patient Amenities
           </h2>
           <div className="mt-5 space-y-4">
