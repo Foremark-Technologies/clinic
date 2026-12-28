@@ -66,16 +66,16 @@ export const RatesPage: React.FC<RatesPageProps> = ({ language }) => {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
       {/* Header & Intro */}
       <div className="no-print max-w-2xl">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#B85D43]/30 bg-[#B85D43]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#B85D43]">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#B85D43]/30 bg-[#B85D43]/10 px-3 py-1 text-xs font-semibold uppercase text-[#B85D43]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#B85D43]" />
           {COPY.eyebrow[language]}
         </span>
-        <h1 className="mt-4 text-3xl font-bold tracking-tight text-[#0F2942] sm:text-4xl lg:text-5xl lg:leading-[1.08]">
+        <h1 className="type-page-title mt-4 text-[#0F2942]">
           {COPY.titleLine1[language]}
           <br />
           {COPY.titleLine2[language]}
         </h1>
-        <p className="mt-4 text-base leading-relaxed text-[#0F2942]/75">
+        <p className="type-body mt-4 text-[#0F2942]/75">
           {COPY.subtitle[language]}
         </p>
       </div>
@@ -85,7 +85,7 @@ export const RatesPage: React.FC<RatesPageProps> = ({ language }) => {
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-[#E5E0D8] bg-[#FAF7F2] text-xs font-semibold uppercase tracking-wider text-[#0F2942]/70">
+              <tr className="border-b border-[#E5E0D8] bg-[#FAF7F2] text-xs font-semibold uppercase text-[#0F2942]/70">
                 <th className="px-6 py-4">{COPY.colCategory[language]}</th>
                 <th className="px-6 py-4">{COPY.colService[language]}</th>
                 <th className="px-6 py-4 text-right">
@@ -119,7 +119,7 @@ export const RatesPage: React.FC<RatesPageProps> = ({ language }) => {
             <FileText className="h-5 w-5 stroke-[1.75]" />
           </div>
           <div>
-            <h2 className="text-base font-bold text-[#0F2942]">
+            <h2 className="type-card-title text-[#0F2942]">
               {COPY.noticeTitle[language]}
             </h2>
             <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#0F2942]/75">
@@ -141,7 +141,7 @@ export const RatesPage: React.FC<RatesPageProps> = ({ language }) => {
       {/* Print-only Trilingual Rate Card for PDF Export */}
       <div className="print-only hidden">
         <div className="border-b-2 border-[#0F2942] pb-4">
-          <h1 className="text-2xl font-bold text-[#0F2942]">
+          <h1 className="type-page-title text-[#0F2942]">
             {CLINIC_REGISTRATION.clinicName} — Trilingual Rate Card (Clause 11(1))
           </h1>
           <p className="mt-1 text-xs text-[#0F2942]/75">

@@ -32,7 +32,7 @@ export const CarelyLogo: React.FC<{ inverted?: boolean }> = ({ inverted = false 
       </svg>
     </span>
     <span
-      className={`text-lg font-bold tracking-tight ${
+      className={`text-lg font-bold ${
         inverted ? 'text-white' : 'text-[#0F2942]'
       }`}
     >

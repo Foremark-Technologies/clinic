@@ -50,14 +50,14 @@ export const RightsPage: React.FC<RightsPageProps> = ({ language }) => {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
       {/* Header & Intro */}
       <div className="no-print max-w-2xl">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#B85D43]/30 bg-[#B85D43]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#B85D43]">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#B85D43]/30 bg-[#B85D43]/10 px-3 py-1 text-xs font-semibold uppercase text-[#B85D43]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#B85D43]" />
           {COPY.eyebrow[language]}
         </span>
-        <h1 className="mt-4 text-3xl font-bold tracking-tight text-[#0F2942] sm:text-4xl lg:text-5xl lg:leading-[1.08]">
+        <h1 className="type-page-title mt-4 text-[#0F2942]">
           {COPY.title[language]}
         </h1>
-        <p className="mt-4 text-base leading-relaxed text-[#0F2942]/75">
+        <p className="type-body mt-4 text-[#0F2942]/75">
           {COPY.subtitle[language]}
         </p>
       </div>
@@ -73,14 +73,14 @@ export const RightsPage: React.FC<RightsPageProps> = ({ language }) => {
             className="flex flex-col rounded-xl border border-[#E5E0D8] bg-white p-5"
           >
             <div className="flex items-center justify-between border-b border-[#E5E0D8] pb-2.5">
-              <span className="font-mono text-sm font-bold text-[#B85D43]">
+              <span className="type-data text-sm font-bold text-[#B85D43]">
                 {right.number}
               </span>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0F2942]/45">
+              <span className="text-xs font-semibold uppercase text-[#0F2942]/45">
                 Section 13
               </span>
             </div>
-            <h2 className="mt-3.5 text-base font-bold text-[#0F2942]">
+            <h2 className="type-card-title mt-3.5 text-[#0F2942]">
               {right.title[language]}
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-[#0F2942]/75 sm:text-sm">
@@ -93,14 +93,14 @@ export const RightsPage: React.FC<RightsPageProps> = ({ language }) => {
         <article className="flex flex-col justify-between rounded-xl border border-[#B85D43]/30 bg-[#B85D43]/10 p-5">
           <div>
             <div className="flex items-center justify-between border-b border-[#B85D43]/20 pb-2.5">
-              <span className="font-mono text-sm font-bold text-[#B85D43]">
+              <span className="type-data text-sm font-bold text-[#B85D43]">
                 PDF
               </span>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#B85D43]">
+              <span className="text-xs font-semibold uppercase text-[#B85D43]">
                 EN · मराठी · हिंदी
               </span>
             </div>
-            <h2 className="mt-3.5 text-base font-bold text-[#0F2942]">
+            <h2 className="type-card-title mt-3.5 text-[#0F2942]">
               {COPY.card12Title[language]}
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-[#0F2942]/75 sm:text-sm">
@@ -122,7 +122,7 @@ export const RightsPage: React.FC<RightsPageProps> = ({ language }) => {
       {/* Print-only Trilingual Charter for PDF Export */}
       <div className="print-only hidden">
         <div className="border-b-2 border-[#0F2942] pb-4">
-          <h1 className="text-2xl font-bold text-[#0F2942]">
+          <h1 className="type-page-title text-[#0F2942]">
             {CLINIC_REGISTRATION.clinicName} — Section 13 Charter of
             Patients&apos; Rights
           </h1>

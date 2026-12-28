@@ -71,13 +71,13 @@ export const BookPage: React.FC<BookPageProps> = ({
       <div className="mt-5 grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Main Booking Form */}
         <div className="rounded-xl border border-[#E5E0D8] bg-white p-6 sm:p-8 lg:col-span-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#B85D43]">
+          <p className="text-xs font-semibold uppercase text-[#B85D43]">
             Appointment Scheduling
           </p>
-          <h1 className="mt-2 text-2xl font-bold text-[#0F2942] sm:text-3xl">
+          <h1 className="type-page-title mt-2 text-[#0F2942]">
             Book an Appointment
           </h1>
-          <p className="mt-2 text-sm text-[#0F2942]/70">
+          <p className="type-body mt-2 text-[#0F2942]/70">
             Transparent Clause 11(1) INR consultation fees apply. Zero advance
             deposit required.
           </p>
@@ -85,7 +85,7 @@ export const BookPage: React.FC<BookPageProps> = ({
           {submitted ? (
             <div className="mt-6 rounded-xl border border-[#E5E0D8] bg-[#FAF7F2] p-6 text-center">
               <CheckCircle2 className="mx-auto h-10 w-10 text-[#B85D43]" />
-              <h2 className="mt-3 text-lg font-bold text-[#0F2942]">
+              <h2 className="type-card-title mt-3 text-[#0F2942]">
                 Appointment Confirmed
               </h2>
               <p className="mt-2 text-sm text-[#0F2942]/80">
@@ -125,7 +125,7 @@ export const BookPage: React.FC<BookPageProps> = ({
           ) : (
             <form onSubmit={handleSubmit} className="mt-6 space-y-5">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#0F2942]/70">
+                <label className="block text-xs font-semibold uppercase text-[#0F2942]/70">
                   Doctor
                 </label>
                 <select
@@ -142,7 +142,7 @@ export const BookPage: React.FC<BookPageProps> = ({
               </div>
 
               <div>
-                <span className="block text-xs font-semibold uppercase tracking-wider text-[#0F2942]/70">
+                <span className="block text-xs font-semibold uppercase text-[#0F2942]/70">
                   Consultation Mode
                 </span>
                 <div className="mt-1.5 grid grid-cols-2 gap-3">
@@ -172,7 +172,7 @@ export const BookPage: React.FC<BookPageProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#0F2942]/70">
+                <label className="block text-xs font-semibold uppercase text-[#0F2942]/70">
                   Preferred Date
                 </label>
                 <input
@@ -185,7 +185,7 @@ export const BookPage: React.FC<BookPageProps> = ({
               </div>
 
               <div>
-                <span className="block text-xs font-semibold uppercase tracking-wider text-[#0F2942]/70">
+                <span className="block text-xs font-semibold uppercase text-[#0F2942]/70">
                   Available Time Slots
                 </span>
                 <div className="mt-1.5 grid grid-cols-3 gap-2 sm:grid-cols-6">
@@ -211,7 +211,7 @@ export const BookPage: React.FC<BookPageProps> = ({
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#0F2942]/70">
+                  <label className="block text-xs font-semibold uppercase text-[#0F2942]/70">
                     Patient Full Name
                   </label>
                   <input
@@ -224,7 +224,7 @@ export const BookPage: React.FC<BookPageProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#0F2942]/70">
+                  <label className="block text-xs font-semibold uppercase text-[#0F2942]/70">
                     Mobile Number
                   </label>
                   <input
@@ -239,7 +239,7 @@ export const BookPage: React.FC<BookPageProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#0F2942]/70">
+                <label className="block text-xs font-semibold uppercase text-[#0F2942]/70">
                   Reason for Visit (Optional)
                 </label>
                 <textarea
@@ -269,7 +269,7 @@ export const BookPage: React.FC<BookPageProps> = ({
         {/* Sticky Appointment Summary Sidebar */}
         <aside className="lg:col-span-4">
           <div className="sticky top-24 rounded-xl border border-[#E5E0D8] bg-white p-6">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#B85D43]">
+            <span className="text-xs font-semibold uppercase text-[#B85D43]">
               Visit Summary
             </span>
 
@@ -280,19 +280,19 @@ export const BookPage: React.FC<BookPageProps> = ({
                 className="h-14 w-14 rounded-xl border border-[#E5E0D8] object-cover object-top"
               />
               <div>
-                <h2 className="text-base font-bold text-[#0F2942]">
+                <h2 className="type-card-title text-[#0F2942]">
                   {selectedDoctor.name}
                 </h2>
                 <p className="text-xs text-[#0F2942]/70">
                   {selectedDoctor.specialty} · {selectedDoctor.experience}
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#64748B]">
+                <p className="mt-0.5 text-xs text-[#64748B]">
                   {selectedDoctor.mmcNumber}
                 </p>
               </div>
             </div>
 
-            <div className="mt-4 space-y-2.5 text-xs text-[#0F2942]/80">
+            <div className="type-secondary mt-4 space-y-2.5 text-[#0F2942]/80">
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-[#0F2942]/60">
                   <Calendar className="h-3.5 w-3.5 text-[#B85D43]" />
@@ -315,7 +315,7 @@ export const BookPage: React.FC<BookPageProps> = ({
                 <span className="font-semibold text-[#0F2942]">
                   Consultation Fee
                 </span>
-                <span className="text-base font-bold text-[#0F2942]">
+                <span className="type-body-sm font-bold text-[#0F2942]">
                   {selectedDoctor.consultationFee}
                 </span>
               </div>

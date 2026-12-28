@@ -16,7 +16,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onPatientL
 
   return (
     <footer className="no-print border-t border-[#0F2942] bg-[#0F2942] text-white">
-      <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 pt-10 pb-5 sm:px-6">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
           {/* Brand + Trilingual Support Note */}
           <div className="md:col-span-5">
@@ -28,7 +28,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onPatientL
                   ? 'संवेदनशील व पारदर्शक बाह्यरुग्ण सेवा. नोंदणी MH/NGP/2024/08412 · महाराष्ट्र क्लिनिकल एस्टॅब्लिशमेंट्स रजिस्ट्री.'
                   : 'संवेदनशील और पारदर्शी बाह्यरोगी देखभाल। पंजीकरण MH/NGP/2024/08412 · महाराष्ट्र क्लिनिकल एस्टैब्लिशमेंट रजिस्ट्री।'}
             </p>
-            <p className="mt-3 inline-flex items-center gap-2 rounded border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-white/90">
+            <p className="mt-3 inline-flex items-center gap-2 rounded border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-medium text-white/90">
               <span className="h-1.5 w-1.5 rounded-full bg-[#B85D43]" />
               Trilingual Support: English · मराठी · हिंदी
             </p>
@@ -37,7 +37,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onPatientL
           {/* 3 Short Link Columns */}
           <div className="grid grid-cols-3 gap-6 md:col-span-7">
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-white/60">
+              <h3 className="type-label text-white/60">
                 Services
               </h3>
               <ul className="mt-3 space-y-2 text-sm text-white/85">
@@ -72,7 +72,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onPatientL
             </div>
 
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-white/60">
+              <h3 className="type-label text-white/60">
                 Patients
               </h3>
               <ul className="mt-3 space-y-2 text-sm text-white/85">
@@ -112,7 +112,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onPatientL
             </div>
 
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-white/60">
+              <h3 className="type-label text-white/60">
                 Company
               </h3>
               <ul className="mt-3 space-y-2 text-sm text-white/85">

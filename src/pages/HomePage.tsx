@@ -31,13 +31,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-11">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="flex flex-col items-start gap-5 lg:col-span-6">
-            <h1 className="text-4xl font-bold leading-[1.04] tracking-tight text-[#0F2942] sm:text-5xl lg:text-[3.5rem]">
+            <h1 className="type-page-title text-[#0F2942]">
               Healthcare
               <br />
-              Made Human.
+              <span className="italic">Made Human.</span>
             </h1>
 
-            <p className="max-w-lg text-base leading-relaxed text-[#0F2942]/75 sm:text-lg">
+            <p className="type-body max-w-lg text-[#0F2942]/75">
               Unhurried outpatient care with MMC-registered specialists,
               transparent INR fees, and support in English, मराठी, and हिंदी.
             </p>
@@ -118,7 +118,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <h2 className="text-2xl font-bold text-[#0F2942] sm:text-3xl">
+            <h2 className="type-section-title text-[#0F2942]">
               Departments &amp; Outpatient Care
             </h2>
             <p className="mt-2 max-w-xl text-sm text-[#0F2942]/70">
@@ -145,7 +145,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               }`}
             >
               <div>
-                <h3 className="text-base font-bold text-[#0F2942] transition-colors group-hover:text-[#B85D43]">
+                <h3 className="type-card-title text-[#0F2942] transition-colors group-hover:text-[#B85D43]">
                   {dept.title}
                 </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#0F2942]/70">
@@ -163,7 +163,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <h2 className="text-2xl font-bold text-[#0F2942] sm:text-3xl">
+              <h2 className="type-section-title text-[#0F2942]">
                 Our Doctors
               </h2>
               <p className="mt-2 text-sm text-[#0F2942]/70">
@@ -193,7 +193,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                       className="aspect-[4/3] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </div>
-                  <h3 className="mt-4 text-base font-bold text-[#0F2942]">
+                  <h3 className="type-card-title mt-4 text-[#0F2942]">
                     {doc.name}
                   </h3>
                   <p className="text-xs font-medium text-[#B85D43]">
@@ -221,7 +221,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h2 className="text-2xl font-bold text-[#0F2942]">
+            <h2 className="type-section-title text-[#0F2942]">
               Clinical Governance &amp; Transparency
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#0F2942]/70">
@@ -232,7 +232,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <dl className="mt-6 divide-y divide-[#E5E0D8] border-y border-[#E5E0D8] bg-white text-sm">
               <div className="flex items-center justify-between px-4 py-3.5">
                 <dt className="text-[#0F2942]/65">Establishment Reg. No.</dt>
-                <dd className="font-mono font-semibold text-[#0F2942]">
+                <dd className="type-data font-semibold text-[#0F2942]">
                   {CLINIC_REGISTRATION.registrationNumber}
                 </dd>
               </div>
@@ -258,7 +258,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </div>
 
           <div className="lg:col-span-7">
-            <h2 className="text-2xl font-bold text-[#0F2942]">
+            <h2 className="type-section-title text-[#0F2942]">
               Common Questions
             </h2>
             <div className="mt-6 divide-y divide-[#E5E0D8] rounded-xl border border-[#E5E0D8] bg-white">
@@ -272,7 +272,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                       aria-expanded={isOpen}
                       className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
                     >
-                      <span className="text-sm font-semibold text-[#0F2942]">
+                      <span className="type-body-sm font-semibold text-[#0F2942]">
                         {faq.question}
                       </span>
                       <ChevronDown
@@ -282,7 +282,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                       />
                     </button>
                     {isOpen && (
-                      <div className="px-5 pb-4 text-sm leading-relaxed text-[#0F2942]/75">
+                      <div className="type-body-sm px-5 pb-4 text-[#0F2942]/75">
                         {faq.answer}
                       </div>
                     )}
@@ -298,7 +298,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <section className="border-t border-[#E5E0D8] bg-white">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-10 sm:flex-row sm:items-center sm:px-6">
           <div>
-            <h2 className="text-xl font-bold text-[#0F2942]">
+            <h2 className="type-card-title text-[#0F2942]">
               Need an appointment or have a question?
             </h2>
             <p className="mt-1 text-sm text-[#0F2942]/70">
@@ -337,7 +337,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <div className="w-full max-w-xl rounded-lg border border-[#E5E0D8] bg-[#FAF7F2] p-6">
             <div className="flex items-start justify-between border-b border-[#E5E0D8] pb-3">
               <div>
-                <h3 className="text-lg font-bold text-[#0F2942]">
+                <h3 className="type-card-title text-[#0F2942]">
                   Inside Carely Health Clinic
                 </h3>
                 <p className="text-xs text-[#0F2942]/65">
