@@ -1,7 +1,8 @@
 import React from 'react';
 import { Download, FileText } from 'lucide-react';
 import { IconBadge, RateCategoryIconBadge } from '../components/CareIcon';
-import { CLAUSE_11_RATES, CLINIC_REGISTRATION } from '../data/clinicData';
+import { CLINIC_REGISTRATION } from '../data/clinicData';
+import { useRates } from '../hooks/useRates';
 import { Language } from '../types';
 
 interface RatesPageProps {
@@ -59,6 +60,7 @@ const COPY = {
 };
 
 export const RatesPage: React.FC<RatesPageProps> = ({ language }) => {
+  const { rates } = useRates();
   const handleDownloadPdf = () => {
     window.print();
   };
@@ -97,7 +99,7 @@ export const RatesPage: React.FC<RatesPageProps> = ({ language }) => {
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--color-border)]">
-              {CLAUSE_11_RATES.map((row) => (
+              {rates.map((row) => (
                 <tr key={row.code} className="hover:bg-[var(--color-background)]/60">
                   <td className="whitespace-nowrap px-6 py-4 text-sm font-medium text-[var(--color-primary)]/75">
                     <span className="inline-flex items-center gap-3">
@@ -170,7 +172,7 @@ export const RatesPage: React.FC<RatesPageProps> = ({ language }) => {
             </tr>
           </thead>
           <tbody>
-            {CLAUSE_11_RATES.map((row) => (
+            {rates.map((row) => (
               <tr key={row.code} className="print-break-avoid">
                 <td className="border border-[var(--color-border)] p-2">
                   <div>{row.category.en}</div>

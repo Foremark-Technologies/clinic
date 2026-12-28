@@ -6,7 +6,8 @@ import {
   Clock,
   ShieldCheck,
 } from 'lucide-react';
-import { CLINIC_CONTACT, DOCTORS } from '../data/clinicData';
+import { CLINIC_CONTACT } from '../data/clinicData';
+import { useDoctors } from '../hooks/useDoctors';
 import { PageId } from '../types';
 
 interface BookPageProps {
@@ -27,8 +28,9 @@ export const BookPage: React.FC<BookPageProps> = ({
   initialDoctorSlug,
   onNavigate,
 }) => {
+  const { doctors } = useDoctors();
   const [doctorSlug, setDoctorSlug] = useState(
-    initialDoctorSlug || DOCTORS[0].slug
+    initialDoctorSlug || doctors[0]?.slug || ''
   );
   const [visitMode, setVisitMode] = useState<'in-clinic' | 'telehealth'>(
     'in-clinic'
@@ -43,14 +45,16 @@ export const BookPage: React.FC<BookPageProps> = ({
   useEffect(() => {
     if (
       initialDoctorSlug &&
-      DOCTORS.some((doc) => doc.slug === initialDoctorSlug)
+      doctors.some((doc) => doc.slug === initialDoctorSlug)
     ) {
       setDoctorSlug(initialDoctorSlug);
+    } else if (!doctors.some((doc) => doc.slug === doctorSlug) && doctors[0]) {
+      setDoctorSlug(doctors[0].slug);
     }
-  }, [initialDoctorSlug]);
+  }, [initialDoctorSlug, doctors, doctorSlug]);
 
   const selectedDoctor =
-    DOCTORS.find((doc) => doc.slug === doctorSlug) || DOCTORS[0];
+    doctors.find((doc) => doc.slug === doctorSlug) || doctors[0];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -133,7 +137,7 @@ export const BookPage: React.FC<BookPageProps> = ({
                   onChange={(e) => setDoctorSlug(e.target.value)}
                   className="mt-1.5 w-full rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 text-sm text-[var(--color-primary)] focus:border-[var(--color-accent)] focus:outline-none"
                 >
-                  {DOCTORS.map((doc) => (
+                  {doctors.map((doc) => (
                     <option key={doc.slug} value={doc.slug}>
                       {doc.name} — {doc.specialty} ({doc.consultationFee})
                     </option>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2, FileCheck2, X } from 'lucide-react';
-import { CLINIC_REGISTRATION, DOCTORS } from '../data/clinicData';
+import { CLINIC_REGISTRATION } from '../data/clinicData';
+import { useDoctors } from '../hooks/useDoctors';
 
 interface BookingModalProps {
   open: boolean;
@@ -13,7 +14,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   onClose,
   defaultDoctorId,
 }) => {
-  const [doctorId, setDoctorId] = useState(defaultDoctorId || DOCTORS[0].slug);
+  const { doctors } = useDoctors();
+  const [doctorId, setDoctorId] = useState(defaultDoctorId || doctors[0]?.slug || '');
   const [date, setDate] = useState('2026-12-28');
   const [slot, setSlot] = useState('10:30 AM');
   const [name, setName] = useState('');
@@ -22,7 +24,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
   if (!open) return null;
 
-  const selectedDoctor = DOCTORS.find((d) => d.slug === doctorId) || DOCTORS[0];
+  const selectedDoctor = doctors.find((d) => d.slug === doctorId) || doctors[0];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -99,7 +101,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 onChange={(e) => setDoctorId(e.target.value)}
                 className="mt-1.5 w-full rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-primary)] focus:border-[var(--color-accent)] focus:outline-none"
               >
-                {DOCTORS.map((doc) => (
+                {doctors.map((doc) => (
                   <option key={doc.slug} value={doc.slug}>
                     {doc.name} — {doc.specialty}
                   </option>

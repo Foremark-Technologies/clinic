@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { FileText } from 'lucide-react';
-import { CLINIC_REGISTRATION, DOCTORS } from '../data/clinicData';
+import { CLINIC_REGISTRATION } from '../data/clinicData';
 import { DoctorPortrait } from '../components/DoctorPortrait';
+import { useDoctors } from '../hooks/useDoctors';
 import { PageId } from '../types';
 
 interface DoctorsPageProps {
@@ -13,13 +14,14 @@ export const DoctorsPage: React.FC<DoctorsPageProps> = ({
   onOpenCertificate,
   onNavigate,
 }) => {
+  const { doctors } = useDoctors();
   const [selectedSpecialty, setSelectedSpecialty] = useState<string>('All');
 
-  const specialties = ['All', ...DOCTORS.map((d) => d.specialty)];
+  const specialties = ['All', ...Array.from(new Set(doctors.map((d) => d.specialty)))];
   const filteredDoctors =
     selectedSpecialty === 'All'
-      ? DOCTORS
-      : DOCTORS.filter((d) => d.specialty === selectedSpecialty);
+      ? doctors
+      : doctors.filter((d) => d.specialty === selectedSpecialty);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
@@ -136,7 +138,7 @@ export const DoctorsPage: React.FC<DoctorsPageProps> = ({
                   </span>
                 </div>
                 <p className="text-xs font-semibold text-[var(--color-accent)]">
-                  {doctor.specialty} · {doctor.experience}
+                  {doctor.experience ? `${doctor.specialty} · ${doctor.experience}` : doctor.specialty}
                 </p>
                 <p className="mt-1 text-xs text-[var(--color-muted)]">
                   {doctor.qualification} · {doctor.mmcNumber}

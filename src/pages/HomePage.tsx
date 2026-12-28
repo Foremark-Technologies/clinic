@@ -15,8 +15,8 @@ import {
   CLINIC_DEPARTMENTS,
   CLINIC_FAQS,
   CLINIC_REGISTRATION,
-  DOCTORS,
 } from '../data/clinicData';
+import { useDoctors } from '../hooks/useDoctors';
 import { PageId } from '../types';
 
 interface HomePageProps {
@@ -24,6 +24,7 @@ interface HomePageProps {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
+  const { doctors } = useDoctors();
   const [videoOpen, setVideoOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -188,7 +189,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {DOCTORS.map((doc) => (
+            {doctors.map((doc) => (
               <article
                 key={doc.slug}
                 className="clinic-card group flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-[var(--color-background)] p-4"
