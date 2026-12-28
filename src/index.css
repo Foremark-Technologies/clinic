@@ -3,19 +3,27 @@
 
 @layer base {
   :root {
-    --bg-ivory: #FAF7F2;
-    --surface-white: #FFFFFF;
-    --border-stone: #E5E0D8;
-    --text-navy: #0F2942;
-    --accent-terracotta: #B85D43;
+    --color-primary: #17324D;
+    --color-primary-dark: #17324D;
+    --color-background: #F4F7F6;
+    --color-surface: #FFFFFF;
+    --color-accent: #287C78;
+    --color-sage: #DCEBE7;
+    --color-decoration: #D47B5B;
+    --color-text: #243746;
+    --color-muted: #52677B;
+    --color-border: #E3EAE7;
+    --color-success: #287C78;
+    --color-warning: #B7833E;
+    --color-error: #B84E4E;
     --font-body: 'DM Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-heading: 'Lora', Georgia, 'Times New Roman', serif;
   }
 
   html {
     font-family: var(--font-body);
-    background-color: #FAF7F2;
-    color: #0F2942;
+    background-color: var(--color-background);
+    color: var(--color-primary);
     scroll-behavior: smooth;
     font-optical-sizing: auto;
     font-synthesis: none;
@@ -24,8 +32,8 @@
 
   body {
     margin: 0;
-    background-color: #FAF7F2;
-    color: #0F2942;
+    background-color: var(--color-background);
+    color: var(--color-text);
     font-weight: 400;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -37,8 +45,18 @@
     font-family: var(--font-heading);
     font-weight: 600;
     line-height: 1.25;
-    color: #0F2942;
+    color: var(--color-primary);
     text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: rgba(40, 124, 120, 0.18);
+    color: var(--color-primary-dark);
+  }
+
+  :where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
   }
 
 }
@@ -60,8 +78,8 @@
 
   .clinic-card:hover {
     transform: translateY(-4px);
-    border-color: rgba(184, 93, 67, 0.45);
-    box-shadow: 0 16px 34px -14px rgba(15, 41, 66, 0.14);
+    border-color: rgba(40, 124, 120, 0.32);
+    box-shadow: 0 16px 34px -14px rgba(23, 50, 77, 0.16);
   }
 
   .clinic-btn-primary {
@@ -73,7 +91,7 @@
 
   .clinic-btn-primary:hover {
     transform: translateY(-1px);
-    box-shadow: 0 10px 22px -10px rgba(15, 41, 66, 0.45);
+    box-shadow: 0 10px 22px -10px rgba(23, 50, 77, 0.42);
   }
 
   .clinic-btn-primary:active {
@@ -90,8 +108,8 @@
 
   .clinic-btn-secondary:hover {
     transform: translateY(-1px);
-    border-color: rgba(15, 41, 66, 0.35);
-    box-shadow: 0 8px 18px -12px rgba(15, 41, 66, 0.18);
+    border-color: rgba(40, 124, 120, 0.42);
+    box-shadow: 0 8px 18px -12px rgba(23, 50, 77, 0.16);
   }
 }
 
@@ -235,7 +253,7 @@ textarea {
 
   body {
     background: #FFFFFF !important;
-    color: #0F2942 !important;
+    color: #17324D !important;
     font-size: 10pt;
     line-height: 1.4;
   }
@@ -279,5 +297,19 @@ textarea {
 
   .print-break-avoid {
     break-inside: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -17,8 +17,8 @@ export const CarelyLogo: React.FC<{ inverted?: boolean }> = ({ inverted = false 
     <span
       className={`inline-flex h-8 w-8 items-center justify-center rounded-md border ${
         inverted
-          ? 'border-white/20 bg-white/10 text-[#E07A5F]'
-          : 'border-[#E5E0D8] bg-white text-[#B85D43]'
+          ? 'border-white/20 bg-[var(--color-surface)]/10 text-[var(--color-decoration)]'
+          : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-decoration)]'
       }`}
       aria-hidden="true"
     >
@@ -33,7 +33,7 @@ export const CarelyLogo: React.FC<{ inverted?: boolean }> = ({ inverted = false 
     </span>
     <span
       className={`text-lg font-bold ${
-        inverted ? 'text-white' : 'text-[#0F2942]'
+        inverted ? 'text-white' : 'text-[var(--color-primary)]'
       }`}
     >
       Carely
@@ -57,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-[#E5E0D8] bg-[#FAF7F2]/95 backdrop-blur-sm">
+    <header className="no-print sticky top-0 z-40 border-b border-[var(--color-border)] bg-[var(--color-surface)]/95 backdrop-blur-sm">
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <button
           type="button"
@@ -69,7 +69,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </button>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-6 xl:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-6 xl:flex"         aria-label="Primary">
           {NAV_ITEMS.map((item) => {
             const isActive = currentPage === item.id;
             return (
@@ -77,16 +77,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => handleNav(item.id)}
+                aria-current={isActive ? 'page' : undefined}
                 className={`group relative cursor-pointer py-1 text-sm transition-colors ${
                   isActive
-                    ? 'font-semibold text-[#0F2942]'
-                    : 'font-normal text-[#0F2942]/70 hover:text-[#0F2942]'
+                    ? 'font-semibold text-[var(--color-primary)]'
+                    : 'font-normal text-[var(--color-primary)]/70 hover:text-[var(--color-primary)]'
                 }`}
               >
                 <span className="relative inline-flex items-center">
                   {item.label[language]}
                   <span
-                    className={`absolute -bottom-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#B85D43] transition-all duration-200 ${
+                    className={`absolute -bottom-2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[var(--color-accent)] transition-all duration-200 ${
                       isActive
                         ? 'scale-100 opacity-100'
                         : 'scale-0 opacity-0 group-hover:scale-75 group-hover:opacity-60'
@@ -102,7 +103,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Right Controls */}
         <div className="hidden items-center gap-3 xl:flex">
           <div
-            className="inline-flex items-center rounded-md border border-[#E5E0D8] bg-white p-0.5 text-xs"
+            className="inline-flex items-center rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] p-0.5 text-xs"
             role="group"
             aria-label="Language toggle"
           >
@@ -110,14 +111,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               const active = language === lang.code;
               return (
                 <React.Fragment key={lang.code}>
-                  {idx > 0 && <span className="text-[#E5E0D8] select-none">|</span>}
+                  {idx > 0 && <span className="text-[var(--color-border)] select-none">|</span>}
                   <button
                     type="button"
                     onClick={() => onLanguageChange(lang.code)}
                     className={`cursor-pointer rounded px-2.5 py-1 transition-colors ${
                       active
-                        ? 'bg-[#0F2942] font-semibold text-white'
-                        : 'text-[#0F2942]/70 hover:text-[#0F2942]'
+                        ? 'bg-[var(--color-primary)] font-semibold text-white'
+                        : 'text-[var(--color-primary)]/70 hover:text-[var(--color-primary)]'
                     }`}
                   >
                     {lang.label}
@@ -129,7 +130,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <a
             href={staffLogin}
-            className="clinic-btn-secondary cursor-pointer whitespace-nowrap rounded-md border border-[#E5E0D8] bg-white px-3.5 py-2 text-sm font-medium text-[#0F2942]"
+            className="clinic-btn-secondary cursor-pointer whitespace-nowrap rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-2 text-sm font-medium text-[var(--color-primary)]"
           >
             {language === 'en' ? 'Staff login' : language === 'mr' ? 'कर्मचारी लॉग इन' : 'स्टाफ लॉग इन'}
           </a>
@@ -137,7 +138,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onOpenBooking}
-            className="clinic-btn-primary cursor-pointer rounded-md bg-[#0F2942] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0F2942]/90"
+            className="clinic-btn-primary cursor-pointer rounded-md bg-[var(--color-primary)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--color-primary)]/90"
           >
             {language === 'en'
               ? 'Book an Appointment →'
@@ -151,8 +152,9 @@ export const Navbar: React.FC<NavbarProps> = ({
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex cursor-pointer items-center justify-center rounded-md border border-[#E5E0D8] bg-white p-2 text-[#0F2942] xl:hidden"
+          className="inline-flex cursor-pointer items-center justify-center rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] p-2 text-[var(--color-primary)] xl:hidden"
           aria-label="Toggle navigation menu"
+          aria-expanded={mobileOpen}
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -160,7 +162,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#E5E0D8] bg-[#FAF7F2] px-4 py-4 xl:hidden">
+        <div className="border-t border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-4 xl:hidden">
           <nav className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => {
               const isActive = currentPage === item.id;
@@ -169,15 +171,16 @@ export const Navbar: React.FC<NavbarProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => handleNav(item.id)}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-left text-sm ${
                     isActive
-                      ? 'border border-[#E5E0D8] bg-white font-semibold text-[#0F2942]'
-                      : 'text-[#0F2942]/75 hover:bg-white/60'
+                      ? 'border border-[var(--color-border)] bg-[var(--color-surface)] font-semibold text-[var(--color-primary)]'
+                      : 'text-[var(--color-primary)]/75 hover:bg-[var(--color-surface)]/60'
                   }`}
                 >
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${
-                      isActive ? 'bg-[#B85D43]' : 'bg-transparent'
+                      isActive ? 'bg-[var(--color-accent)]' : 'bg-transparent'
                     }`}
                   />
                   {item.label[language]}
@@ -186,8 +189,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             })}
           </nav>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E0D8] pt-4">
-            <div className="inline-flex items-center rounded-md border border-[#E5E0D8] bg-white p-0.5 text-xs">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-border)] pt-4">
+            <div className="inline-flex items-center rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] p-0.5 text-xs">
               {LANGUAGE_LABELS.map((lang) => (
                 <button
                   key={lang.code}
@@ -195,8 +198,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={() => onLanguageChange(lang.code)}
                   className={`cursor-pointer rounded px-2.5 py-1 ${
                     language === lang.code
-                      ? 'font-semibold text-[#B85D43]'
-                      : 'text-[#0F2942]/70'
+                      ? 'font-semibold text-[var(--color-accent)]'
+                      : 'text-[var(--color-primary)]/70'
                   }`}
                 >
                   {lang.label}
@@ -207,7 +210,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="flex items-center gap-2">
               <a
                 href={staffLogin}
-                className="cursor-pointer rounded-md border border-[#E5E0D8] bg-white px-3 py-1.5 text-sm font-medium text-[#0F2942]"
+                className="cursor-pointer rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-sm font-medium text-[var(--color-primary)]"
               >
                 {language === 'en' ? 'Staff login' : language === 'mr' ? 'कर्मचारी लॉग इन' : 'स्टाफ लॉग इन'}
               </a>
@@ -217,7 +220,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   setMobileOpen(false);
                   onOpenBooking();
                 }}
-                className="cursor-pointer rounded-md bg-[#0F2942] px-3.5 py-1.5 text-sm font-semibold text-white"
+                className="cursor-pointer rounded-md bg-[var(--color-primary)] px-3.5 py-1.5 text-sm font-semibold text-white"
               >
                 Book an Appointment
               </button>

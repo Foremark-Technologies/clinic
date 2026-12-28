@@ -147,25 +147,25 @@ export const CustomCursor: React.FC = () => {
 
   const ringClass = isPointer
     ? onDark
-      ? 'h-10 w-10 border-[#E07A5F] bg-[#E07A5F]/20'
-      : 'h-10 w-10 border-[#B85D43]/75 bg-[#B85D43]/10'
+      ? 'h-10 w-10 border-[var(--color-decoration)] bg-[var(--color-decoration)]/20'
+      : 'h-10 w-10 border-[var(--color-decoration)]/75 bg-[var(--color-decoration)]/10'
     : isText
       ? onDark
-        ? 'h-6 w-0.5 rounded-none border-0 bg-[#E07A5F]'
-        : 'h-6 w-0.5 rounded-none border-0 bg-[#B85D43]/70'
+        ? 'h-6 w-0.5 rounded-none border-0 bg-[var(--color-decoration)]'
+        : 'h-6 w-0.5 rounded-none border-0 bg-[var(--color-decoration)]/70'
       : onDark
-        ? 'h-7 w-7 border-[#FAF7F2]/75'
-        : 'h-7 w-7 border-[#0F2942]/35 shadow-[0_0_0_1px_rgba(255,255,255,0.35)]';
+        ? 'h-7 w-7 border-[var(--color-background)]/75'
+        : 'h-7 w-7 border-[var(--color-primary)]/35 shadow-[0_0_0_1px_rgba(255,255,255,0.35)]';
 
   const dotClass = isText
     ? 'h-0 w-0 opacity-0'
     : isPointer
       ? onDark
-        ? 'h-2 w-2 bg-[#E07A5F]'
-        : 'h-2 w-2 bg-[#B85D43]'
+        ? 'h-2 w-2 bg-[var(--color-decoration)]'
+        : 'h-2 w-2 bg-[var(--color-decoration)]'
       : onDark
-        ? 'h-1.5 w-1.5 bg-[#FAF7F2]'
-        : 'h-1.5 w-1.5 bg-[#0F2942] ring-1 ring-white/50';
+        ? 'h-1.5 w-1.5 bg-[var(--color-background)]'
+        : 'h-1.5 w-1.5 bg-[var(--color-primary)] ring-1 ring-white/50';
 
   return (
     <div
