@@ -68,6 +68,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <div
               className="absolute -right-3 -bottom-3 h-[85%] w-[92%] rounded-lg bg-[var(--color-sage)]"
               aria-hidden="true"
+          {/* Right Photo (clean, unobstructed) */}
+          <div className="overflow-hidden rounded-lg border border-[#E5E0D8] bg-white lg:col-span-6">
+            <img
+              src="/images/hero-consultation.jpg"
+              alt="Doctor consulting with a patient at Carely Health Clinic"
+              className="h-[340px] w-full object-cover sm:h-[380px]"
             />
             <div className="relative overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]">
               <img
@@ -150,6 +156,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               className={`group flex cursor-pointer items-start justify-between gap-4 p-6 transition-colors hover:bg-[var(--color-background)]/70 ${
                 index >= 2 ? 'md:border-t md:border-[var(--color-border)]' : ''
               }`}
+              className={`group flex cursor-pointer items-start justify-between gap-4 p-6 transition-colors hover:bg-[#FAF7F2]/70 ${index >= 2 ? 'md:border-t md:border-[#E5E0D8]' : ''
+                }`}
             >
               <div className="flex min-w-0 gap-3.5">
                 <DepartmentIconBadge
@@ -292,6 +300,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                         className={`h-4 w-4 shrink-0 text-[var(--color-accent)] transition-transform duration-200 ${
                           isOpen ? 'rotate-180' : ''
                         }`}
+                        className={`h-4 w-4 shrink-0 text-[#B85D43] transition-transform duration-200 ${isOpen ? 'rotate-180' : ''
+                          }`}
                       />
                     </button>
                     {isOpen && (
