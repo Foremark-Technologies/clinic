@@ -1,5 +1,6 @@
 import React from 'react';
 import { Download, FileText } from 'lucide-react';
+import { IconBadge, RateCategoryIconBadge } from '../components/CareIcon';
 import { CLAUSE_11_RATES, CLINIC_REGISTRATION } from '../data/clinicData';
 import { Language } from '../types';
 
@@ -66,26 +67,28 @@ export const RatesPage: React.FC<RatesPageProps> = ({ language }) => {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
       {/* Header & Intro */}
       <div className="no-print max-w-2xl">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#B85D43]/30 bg-[#B85D43]/10 px-3 py-1 text-xs font-semibold uppercase text-[#B85D43]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#B85D43]" />
-          {COPY.eyebrow[language]}
-        </span>
-        <h1 className="type-page-title mt-4 text-[#0F2942]">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--color-accent)]">
+            {COPY.eyebrow[language]}
+          </p>
+          <span className="mt-2 block h-px w-[52px] bg-[var(--color-accent)]" />
+        </div>
+        <h1 className="type-page-title mt-4 text-[var(--color-primary)]">
           {COPY.titleLine1[language]}
           <br />
           {COPY.titleLine2[language]}
         </h1>
-        <p className="type-body mt-4 text-[#0F2942]/75">
+        <p className="type-body mt-4 text-[var(--color-primary)]/75">
           {COPY.subtitle[language]}
         </p>
       </div>
 
       {/* 3-Column Rate Table */}
-      <div className="no-print mt-9 overflow-hidden rounded-xl border border-[#E5E0D8] bg-white">
+      <div className="no-print mt-9 overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-[#E5E0D8] bg-[#FAF7F2] text-xs font-semibold uppercase text-[#0F2942]/70">
+              <tr className="border-b border-[var(--color-border)] bg-[var(--color-background)] text-xs font-semibold uppercase text-[var(--color-primary)]/70">
                 <th className="px-6 py-4">{COPY.colCategory[language]}</th>
                 <th className="px-6 py-4">{COPY.colService[language]}</th>
                 <th className="px-6 py-4 text-right">
@@ -93,16 +96,19 @@ export const RatesPage: React.FC<RatesPageProps> = ({ language }) => {
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5E0D8]">
+            <tbody className="divide-y divide-[var(--color-border)]">
               {CLAUSE_11_RATES.map((row) => (
-                <tr key={row.code} className="hover:bg-[#FAF7F2]/60">
-                  <td className="whitespace-nowrap px-6 py-4 text-sm font-medium text-[#0F2942]/75">
-                    {row.category[language]}
+                <tr key={row.code} className="hover:bg-[var(--color-background)]/60">
+                  <td className="whitespace-nowrap px-6 py-4 text-sm font-medium text-[var(--color-primary)]/75">
+                    <span className="inline-flex items-center gap-3">
+                      <RateCategoryIconBadge category={row.category.en} />
+                      <span>{row.category[language]}</span>
+                    </span>
                   </td>
-                  <td className="px-6 py-4 font-semibold text-[#0F2942]">
+                  <td className="px-6 py-4 font-semibold text-[var(--color-primary)]">
                     {row.service[language]}
                   </td>
-                  <td className="whitespace-nowrap px-6 py-4 text-right font-bold text-[#0F2942]">
+                  <td className="whitespace-nowrap px-6 py-4 text-right font-bold text-[var(--color-primary)]">
                     {row.feeInr}
                   </td>
                 </tr>
@@ -113,16 +119,14 @@ export const RatesPage: React.FC<RatesPageProps> = ({ language }) => {
       </div>
 
       {/* Notice Box */}
-      <section className="no-print mt-7 flex flex-col justify-between gap-6 rounded-xl border border-[#E5E0D8] bg-white p-6 lg:flex-row lg:items-center">
+      <section className="no-print mt-7 flex flex-col justify-between gap-6 rounded-xl border border-[var(--color-sage)]/55 bg-[var(--color-sage)] p-6 lg:flex-row lg:items-center">
         <div className="flex items-start gap-4">
-          <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E5E0D8] bg-[#FAF7F2] text-[#B85D43]">
-            <FileText className="h-5 w-5 stroke-[1.75]" />
-          </div>
+          <IconBadge icon={FileText} />
           <div>
-            <h2 className="type-card-title text-[#0F2942]">
+            <h2 className="type-card-title text-[var(--color-primary)]">
               {COPY.noticeTitle[language]}
             </h2>
-            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#0F2942]/75">
+            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--color-primary)]/75">
               {COPY.noticeBody[language]}
             </p>
           </div>
@@ -131,7 +135,7 @@ export const RatesPage: React.FC<RatesPageProps> = ({ language }) => {
         <button
           type="button"
           onClick={handleDownloadPdf}
-          className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#0F2942] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0F2942]/90"
+          className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[var(--color-primary)] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-primary)]/90"
         >
           <Download className="h-4 w-4" />
           {COPY.downloadBtn[language]}
@@ -140,27 +144,27 @@ export const RatesPage: React.FC<RatesPageProps> = ({ language }) => {
 
       {/* Print-only Trilingual Rate Card for PDF Export */}
       <div className="print-only hidden">
-        <div className="border-b-2 border-[#0F2942] pb-4">
-          <h1 className="type-page-title text-[#0F2942]">
+        <div className="border-b-2 border-[var(--color-primary)] pb-4">
+          <h1 className="type-page-title text-[var(--color-primary)]">
             {CLINIC_REGISTRATION.clinicName} — Trilingual Rate Card (Clause 11(1))
           </h1>
-          <p className="mt-1 text-xs text-[#0F2942]/75">
+          <p className="mt-1 text-xs text-[var(--color-primary)]/75">
             Reg: {CLINIC_REGISTRATION.registrationNumber} ·{' '}
             {CLINIC_REGISTRATION.registry} · Valid until{' '}
             {CLINIC_REGISTRATION.validUntil}
           </p>
         </div>
 
-        <table className="mt-5 w-full border-collapse border border-[#E5E0D8] text-left text-xs">
+        <table className="mt-5 w-full border-collapse border border-[var(--color-border)] text-left text-xs">
           <thead>
-            <tr className="bg-[#FAF7F2] font-bold">
-              <th className="border border-[#E5E0D8] p-2">
+            <tr className="bg-[var(--color-background)] font-bold">
+              <th className="border border-[var(--color-border)] p-2">
                 Category (EN / मराठी / हिंदी)
               </th>
-              <th className="border border-[#E5E0D8] p-2">
+              <th className="border border-[var(--color-border)] p-2">
                 Service / Procedure / Investigation
               </th>
-              <th className="border border-[#E5E0D8] p-2 text-right">
+              <th className="border border-[var(--color-border)] p-2 text-right">
                 Standard Rate (INR)
               </th>
             </tr>
@@ -168,17 +172,17 @@ export const RatesPage: React.FC<RatesPageProps> = ({ language }) => {
           <tbody>
             {CLAUSE_11_RATES.map((row) => (
               <tr key={row.code} className="print-break-avoid">
-                <td className="border border-[#E5E0D8] p-2">
+                <td className="border border-[var(--color-border)] p-2">
                   <div>{row.category.en}</div>
-                  <div className="text-[#0F2942]/75">{row.category.mr}</div>
-                  <div className="text-[#0F2942]/75">{row.category.hi}</div>
+                  <div className="text-[var(--color-primary)]/75">{row.category.mr}</div>
+                  <div className="text-[var(--color-primary)]/75">{row.category.hi}</div>
                 </td>
-                <td className="border border-[#E5E0D8] p-2">
+                <td className="border border-[var(--color-border)] p-2">
                   <div className="font-semibold">{row.service.en}</div>
-                  <div className="text-[#0F2942]/80">{row.service.mr}</div>
-                  <div className="text-[#0F2942]/80">{row.service.hi}</div>
+                  <div className="text-[var(--color-primary)]/80">{row.service.mr}</div>
+                  <div className="text-[var(--color-primary)]/80">{row.service.hi}</div>
                 </td>
-                <td className="border border-[#E5E0D8] p-2 text-right font-bold">
+                <td className="border border-[var(--color-border)] p-2 text-right font-bold">
                   {row.feeInr}
                 </td>
               </tr>
@@ -186,7 +190,7 @@ export const RatesPage: React.FC<RatesPageProps> = ({ language }) => {
           </tbody>
         </table>
 
-        <div className="mt-5 border border-[#E5E0D8] p-3 text-xs">
+        <div className="mt-5 border border-[var(--color-border)] p-3 text-xs">
           <p className="font-bold">
             Billing Transparency &amp; Written Consent Notice:
           </p>

@@ -15,7 +15,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onPatientL
   };
 
   return (
-    <footer className="no-print border-t border-[#0F2942] bg-[#0F2942] text-white">
+    <footer className="no-print border-t border-[var(--color-primary)] bg-[var(--color-primary)] text-white">
       <div className="mx-auto max-w-7xl px-4 pt-10 pb-5 sm:px-6">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
           {/* Brand + Trilingual Support Note */}
@@ -28,8 +28,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onPatientL
                   ? 'संवेदनशील व पारदर्शक बाह्यरुग्ण सेवा. नोंदणी MH/NGP/2024/08412 · महाराष्ट्र क्लिनिकल एस्टॅब्लिशमेंट्स रजिस्ट्री.'
                   : 'संवेदनशील और पारदर्शी बाह्यरोगी देखभाल। पंजीकरण MH/NGP/2024/08412 · महाराष्ट्र क्लिनिकल एस्टैब्लिशमेंट रजिस्ट्री।'}
             </p>
-            <p className="mt-3 inline-flex items-center gap-2 rounded border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-medium text-white/90">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#B85D43]" />
+            <p className="mt-3 inline-flex items-center gap-2 rounded border border-white/15 bg-[var(--color-surface)]/5 px-2.5 py-1 text-xs font-medium text-white/90">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]" />
               Trilingual Support: English · मराठी · हिंदी
             </p>
           </div>
@@ -45,7 +45,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onPatientL
                   <button
                     type="button"
                     onClick={() => go('services')}
-                    className="cursor-pointer hover:text-white"
+                    className="cursor-pointer hover:text-[var(--color-accent)]"
                   >
                     Primary Care
                   </button>
@@ -54,7 +54,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onPatientL
                   <button
                     type="button"
                     onClick={() => go('services')}
-                    className="cursor-pointer hover:text-white"
+                    className="cursor-pointer hover:text-[var(--color-accent)]"
                   >
                     Diagnostics
                   </button>
@@ -63,7 +63,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onPatientL
                   <button
                     type="button"
                     onClick={() => go('doctors')}
-                    className="cursor-pointer hover:text-white"
+                    className="cursor-pointer hover:text-[var(--color-accent)]"
                   >
                     Our Doctors
                   </button>
@@ -80,7 +80,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onPatientL
                   <button
                     type="button"
                     onClick={() => go('rates')}
-                    className="cursor-pointer hover:text-white"
+                    className="cursor-pointer hover:text-[var(--color-accent)]"
                   >
                     Rates &amp; Charges
                   </button>
@@ -89,7 +89,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onPatientL
                   <button
                     type="button"
                     onClick={() => go('rights')}
-                    className="cursor-pointer hover:text-white"
+                    className="cursor-pointer hover:text-[var(--color-accent)]"
                   >
                     Patients&apos; Rights
                   </button>
@@ -98,13 +98,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onPatientL
                   <button
                     type="button"
                     onClick={() => go('rates')}
-                    className="cursor-pointer hover:text-white"
+                    className="cursor-pointer hover:text-[var(--color-accent)]"
                   >
                     Consent Policy
                   </button>
                 </li>
                 <li>
-                  <button type="button" onClick={onPatientLogin} className="cursor-pointer hover:text-white">
+                  <button type="button" onClick={onPatientLogin} className="cursor-pointer hover:text-[var(--color-accent)]">
                     Patient login
                   </button>
                 </li>
@@ -120,7 +120,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onPatientL
                   <button
                     type="button"
                     onClick={() => go('about')}
-                    className="cursor-pointer hover:text-white"
+                    className="cursor-pointer hover:text-[var(--color-accent)]"
                   >
                     About Carely
                   </button>
@@ -129,7 +129,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onPatientL
                   <button
                     type="button"
                     onClick={() => go('doctors')}
-                    className="cursor-pointer hover:text-white"
+                    className="cursor-pointer hover:text-[var(--color-accent)]"
                   >
                     Clinic Registry
                   </button>
@@ -138,7 +138,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language, onPatientL
                   <button
                     type="button"
                     onClick={() => go('home')}
-                    className="cursor-pointer hover:text-white"
+                    className="cursor-pointer hover:text-[var(--color-accent)]"
                   >
                     Contact &amp; Hours
                   </button>

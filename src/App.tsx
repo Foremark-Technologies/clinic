@@ -87,7 +87,7 @@ export function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAF7F2] text-[#0F2942]">
+    <div className="flex min-h-screen flex-col bg-[var(--color-background)] text-[var(--color-primary)]">
       <CustomCursor />
       <Navbar
         currentPage={currentPage}

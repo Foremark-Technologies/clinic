@@ -1,5 +1,19 @@
 import React from 'react';
-import { Download } from 'lucide-react';
+import {
+  Ambulance,
+  ClipboardCheck,
+  Download,
+  FileText,
+  GitBranch,
+  HeartHandshake,
+  IndianRupee,
+  Info,
+  MessageSquareText,
+  ShieldCheck,
+  ShieldPlus,
+  Users,
+} from 'lucide-react';
+import { IconBadge } from '../components/CareIcon';
 import { CLINIC_REGISTRATION, PATIENTS_RIGHTS_CHARTER } from '../data/clinicData';
 import { Language } from '../types';
 
@@ -41,6 +55,20 @@ const COPY = {
   },
 };
 
+const RIGHT_ICONS = {
+  '01': Info,
+  '02': FileText,
+  '03': Ambulance,
+  '04': ClipboardCheck,
+  '05': ShieldCheck,
+  '06': Users,
+  '07': IndianRupee,
+  '08': HeartHandshake,
+  '09': ShieldPlus,
+  '10': GitBranch,
+  '11': MessageSquareText,
+};
+
 export const RightsPage: React.FC<RightsPageProps> = ({ language }) => {
   const handleDownloadPdf = () => {
     window.print();
@@ -50,14 +78,16 @@ export const RightsPage: React.FC<RightsPageProps> = ({ language }) => {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
       {/* Header & Intro */}
       <div className="no-print max-w-2xl">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#B85D43]/30 bg-[#B85D43]/10 px-3 py-1 text-xs font-semibold uppercase text-[#B85D43]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#B85D43]" />
-          {COPY.eyebrow[language]}
-        </span>
-        <h1 className="type-page-title mt-4 text-[#0F2942]">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--color-accent)]">
+            {COPY.eyebrow[language]}
+          </p>
+          <span className="mt-2 block h-px w-[52px] bg-[var(--color-accent)]" />
+        </div>
+        <h1 className="type-page-title mt-4 text-[var(--color-primary)]">
           {COPY.title[language]}
         </h1>
-        <p className="type-body mt-4 text-[#0F2942]/75">
+        <p className="type-body mt-4 text-[var(--color-primary)]/75">
           {COPY.subtitle[language]}
         </p>
       </div>
@@ -67,43 +97,52 @@ export const RightsPage: React.FC<RightsPageProps> = ({ language }) => {
         aria-label="Section 13 Patients Rights Grid"
         className="no-print mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
       >
-        {PATIENTS_RIGHTS_CHARTER.map((right) => (
-          <article
-            key={right.number}
-            className="flex flex-col rounded-xl border border-[#E5E0D8] bg-white p-5"
-          >
-            <div className="flex items-center justify-between border-b border-[#E5E0D8] pb-2.5">
-              <span className="type-data text-sm font-bold text-[#B85D43]">
-                {right.number}
-              </span>
-              <span className="text-xs font-semibold uppercase text-[#0F2942]/45">
-                Section 13
-              </span>
-            </div>
-            <h2 className="type-card-title mt-3.5 text-[#0F2942]">
-              {right.title[language]}
-            </h2>
-            <p className="mt-2 text-xs leading-relaxed text-[#0F2942]/75 sm:text-sm">
-              {right.description[language]}
-            </p>
-          </article>
-        ))}
+        {PATIENTS_RIGHTS_CHARTER.map((right) => {
+          const Icon =
+            RIGHT_ICONS[right.number as keyof typeof RIGHT_ICONS] || Info;
+
+          return (
+            <article
+              key={right.number}
+              className="clinic-card flex h-full flex-col rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 hover:bg-[var(--color-sage)]/40"
+            >
+              <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-2.5">
+                <span className="type-data text-sm font-bold text-[var(--color-accent)]">
+                  {right.number}
+                </span>
+                <span className="text-xs font-semibold uppercase text-[var(--color-primary)]/45">
+                  Section 13
+                </span>
+              </div>
+              <div className="mt-4 flex items-center gap-3">
+                <IconBadge icon={Icon} size="compact" />
+                <h2 className="type-card-title min-w-0 text-[var(--color-primary)]">
+                  {right.title[language]}
+                </h2>
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-[var(--color-primary)]/75 sm:text-sm">
+                {right.description[language]}
+              </p>
+            </article>
+          );
+        })}
 
         {/* 12th Soft-Terracotta Download Card */}
-        <article className="flex flex-col justify-between rounded-xl border border-[#B85D43]/30 bg-[#B85D43]/10 p-5">
+        <article className="flex h-full flex-col justify-between rounded-xl border border-[var(--color-sage)]/55 bg-[var(--color-sage)] p-5">
           <div>
-            <div className="flex items-center justify-between border-b border-[#B85D43]/20 pb-2.5">
-              <span className="type-data text-sm font-bold text-[#B85D43]">
+            <div className="flex items-center justify-between border-b border-[var(--color-accent)]/20 pb-2.5">
+              <span className="type-data text-sm font-bold text-[var(--color-accent)]">
                 PDF
               </span>
-              <span className="text-xs font-semibold uppercase text-[#B85D43]">
+              <span className="text-xs font-semibold uppercase text-[var(--color-accent)]">
                 EN · मराठी · हिंदी
               </span>
             </div>
-            <h2 className="type-card-title mt-3.5 text-[#0F2942]">
+            <IconBadge icon={Download} className="mt-4" />
+            <h2 className="type-card-title mt-3.5 text-[var(--color-primary)]">
               {COPY.card12Title[language]}
             </h2>
-            <p className="mt-2 text-xs leading-relaxed text-[#0F2942]/75 sm:text-sm">
+            <p className="mt-2 text-xs leading-relaxed text-[var(--color-primary)]/75 sm:text-sm">
               {COPY.card12Desc[language]}
             </p>
           </div>
@@ -111,7 +150,7 @@ export const RightsPage: React.FC<RightsPageProps> = ({ language }) => {
           <button
             type="button"
             onClick={handleDownloadPdf}
-            className="mt-5 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#0F2942] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0F2942]/90"
+            className="mt-5 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[var(--color-primary)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-primary)]/90"
           >
             <Download className="h-4 w-4" />
             {COPY.card12Btn[language]}
@@ -121,12 +160,12 @@ export const RightsPage: React.FC<RightsPageProps> = ({ language }) => {
 
       {/* Print-only Trilingual Charter for PDF Export */}
       <div className="print-only hidden">
-        <div className="border-b-2 border-[#0F2942] pb-4">
-          <h1 className="type-page-title text-[#0F2942]">
+        <div className="border-b-2 border-[var(--color-primary)] pb-4">
+          <h1 className="type-page-title text-[var(--color-primary)]">
             {CLINIC_REGISTRATION.clinicName} — Section 13 Charter of
             Patients&apos; Rights
           </h1>
-          <p className="mt-1 text-xs text-[#0F2942]/75">
+          <p className="mt-1 text-xs text-[var(--color-primary)]/75">
             Reg: {CLINIC_REGISTRATION.registrationNumber} · Trilingual Edition
             (English / मराठी / हिंदी)
           </p>
@@ -136,15 +175,15 @@ export const RightsPage: React.FC<RightsPageProps> = ({ language }) => {
           {PATIENTS_RIGHTS_CHARTER.map((right) => (
             <div
               key={right.number}
-              className="print-break-avoid border border-[#E5E0D8] p-3 text-xs"
+              className="print-break-avoid border border-[var(--color-border)] p-3 text-xs"
             >
-              <div className="font-bold text-[#0F2942]">
+              <div className="font-bold text-[var(--color-primary)]">
                 {right.number}. {right.title.en} | {right.title.mr} |{' '}
                 {right.title.hi}
               </div>
               <p className="mt-1">{right.description.en}</p>
-              <p className="mt-1 text-[#0F2942]/80">{right.description.mr}</p>
-              <p className="mt-1 text-[#0F2942]/80">{right.description.hi}</p>
+              <p className="mt-1 text-[var(--color-primary)]/80">{right.description.mr}</p>
+              <p className="mt-1 text-[var(--color-primary)]/80">{right.description.hi}</p>
             </div>
           ))}
         </div>
