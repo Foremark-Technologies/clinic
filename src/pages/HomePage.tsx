@@ -69,7 +69,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <img
               src="/images/consultation.jpg"
               alt="Doctor consulting with a patient at Carely Health Clinic"
-              className="h-[340px] w-full object-cover sm:h-[380px]"
+              className="h-[340px] w-full object-cover object-top sm:h-[380px]"
             />
           </div>
         </div>
