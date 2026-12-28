@@ -36,6 +36,15 @@ function splitList(raw: string | undefined, fallback: string[]): string[] {
   return items.length > 0 ? items : fallback;
 }
 
+function resolvePhoto(raw: string | undefined): string {
+  const s = raw?.trim() || '';
+  if (!s) return '/images/doctor-default.svg';
+  if (s.startsWith('/images/') && s !== '/images/doctor-default.svg') {
+    return `${managementOrigin}${s}`;
+  }
+  return s;
+}
+
 function mapDoctor(row: ApiDoctor): Doctor {
   return {
     slug: row.slug?.trim() || slugify(row.name),
@@ -43,7 +52,7 @@ function mapDoctor(row: ApiDoctor): Doctor {
     qualification: row.qualification,
     specialty: row.specialty,
     mmcNumber: row.council_reg_no,
-    photo: row.photo_url?.trim() || '/images/doctor-default.svg',
+    photo: resolvePhoto(row.photo_url),
     experience: row.experience?.trim() || '',
     languages: splitList(row.languages, ['English']),
     schedule: row.timings,
