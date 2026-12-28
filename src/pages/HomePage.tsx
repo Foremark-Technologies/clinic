@@ -65,7 +65,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           {/* Right Photo (clean, unobstructed) */}
           <div className="overflow-hidden rounded-lg border border-[#E5E0D8] bg-white lg:col-span-6">
             <img
-              src="/images/consultation.jpg"
+              src="/images/hero-consultation.jpg"
               alt="Doctor consulting with a patient at Carely Health Clinic"
               className="h-[340px] w-full object-cover sm:h-[380px]"
             />
@@ -140,9 +140,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <article
               key={dept.id}
               onClick={() => onNavigate('book')}
-              className={`group flex cursor-pointer items-start justify-between gap-4 p-6 transition-colors hover:bg-[#FAF7F2]/70 ${
-                index >= 2 ? 'md:border-t md:border-[#E5E0D8]' : ''
-              }`}
+              className={`group flex cursor-pointer items-start justify-between gap-4 p-6 transition-colors hover:bg-[#FAF7F2]/70 ${index >= 2 ? 'md:border-t md:border-[#E5E0D8]' : ''
+                }`}
             >
               <div>
                 <h3 className="type-card-title text-[#0F2942] transition-colors group-hover:text-[#B85D43]">
@@ -276,9 +275,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                         {faq.question}
                       </span>
                       <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-[#B85D43] transition-transform duration-200 ${
-                          isOpen ? 'rotate-180' : ''
-                        }`}
+                        className={`h-4 w-4 shrink-0 text-[#B85D43] transition-transform duration-200 ${isOpen ? 'rotate-180' : ''
+                          }`}
                       />
                     </button>
                     {isOpen && (
