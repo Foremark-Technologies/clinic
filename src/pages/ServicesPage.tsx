@@ -51,9 +51,9 @@ const PATIENT_CARE_FEATURES = [
     icon: CalendarCheck,
     title: 'Easy Appointments',
     description:
-      'Reserve an in-clinic or telehealth consultation with zero advance deposit.',
+      'Request an in-clinic or video visit. Reception will call to confirm your time.',
     actionPage: 'book' as PageId,
-    actionLabel: 'Book an appointment',
+    actionLabel: 'Request an appointment',
   },
   {
     icon: Wallet,

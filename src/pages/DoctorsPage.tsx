@@ -161,7 +161,7 @@ export const DoctorsPage: React.FC<DoctorsPageProps> = ({
                 }}
                 className="clinic-btn-primary mt-5 inline-flex w-full items-center justify-center rounded-md bg-[var(--color-primary)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--color-primary)]/90"
               >
-                Book Appointment →
+                Request a visit →
               </a>
             </div>
           </article>

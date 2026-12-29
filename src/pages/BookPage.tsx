@@ -1,343 +1,177 @@
-import React, { useEffect, useState } from 'react';
-import {
-  ArrowLeft,
-  Calendar,
-  CheckCircle2,
-  Clock,
-  ShieldCheck,
-} from 'lucide-react';
+import { useLayoutEffect, useRef, useState, type FormEvent } from 'react';
+import { ArrowLeft, ArrowRight, Calendar, CheckCircle2, Phone } from 'lucide-react';
 import { CLINIC_CONTACT } from '../data/clinicData';
 import { useDoctors } from '../hooks/useDoctors';
-import { PageId } from '../types';
+import { managementOrigin } from '../staff';
+import type { PageId } from '../types';
 
 interface BookPageProps {
   initialDoctorSlug?: string;
   onNavigate: (page: PageId) => void;
 }
 
-const TIME_SLOTS = [
-  '09:30 AM',
-  '10:30 AM',
-  '12:00 PM',
-  '04:00 PM',
-  '06:00 PM',
-  '07:30 PM',
-];
+const input = 'mt-1.5 block min-w-0 w-full rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 text-sm font-normal focus:border-[var(--color-accent)] focus:outline-[var(--color-accent)]';
+const label = 'block min-w-0 text-sm font-semibold text-[var(--color-primary)]';
+const primary = 'clinic-btn-primary inline-flex items-center justify-center gap-2 rounded-md bg-[var(--color-primary)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--color-primary)]/90 disabled:opacity-60';
+const indiaDate = () => new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit',
+}).format(new Date());
 
-export const BookPage: React.FC<BookPageProps> = ({
-  initialDoctorSlug,
-  onNavigate,
-}) => {
-  const { doctors } = useDoctors();
-  const [doctorSlug, setDoctorSlug] = useState(
-    initialDoctorSlug || doctors[0]?.slug || ''
-  );
-  const [visitMode, setVisitMode] = useState<'in-clinic' | 'telehealth'>(
-    'in-clinic'
-  );
-  const [date, setDate] = useState('2026-12-28');
-  const [slot, setSlot] = useState('10:30 AM');
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [notes, setNotes] = useState('');
+export function BookPage({ initialDoctorSlug, onNavigate }: BookPageProps) {
+  const { doctors, loading } = useDoctors();
+  const [doctorId, setDoctorId] = useState<number>();
+  const doctor = doctors.find(d => d.id === doctorId && d.id) ??
+    doctors.find(d => d.slug === initialDoctorSlug) ?? doctors[0];
+  const [mode, setMode] = useState('in-clinic');
+  const [date, setDate] = useState('');
+  const [time, setTime] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const attempt = useRef<{ content: string; key: string } | undefined>(undefined);
+  const success = useRef<HTMLHeadingElement>(null);
+  const instant = new Date(date + 'T' + time + ':00+05:30');
+  const preferred = date && time ? instant.toLocaleString('en-IN', {
+    timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric',
+    hour: 'numeric', minute: '2-digit',
+  }) + ' IST' : '';
+  const modeName = mode === 'telehealth' ? 'Video' : 'In clinic';
+  const available = !loading && !!doctor?.id;
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (submitted) success.current?.focus({ preventScroll: true });
+  }, [submitted]);
 
-  useEffect(() => {
-    if (
-      initialDoctorSlug &&
-      doctors.some((doc) => doc.slug === initialDoctorSlug)
-    ) {
-      setDoctorSlug(initialDoctorSlug);
-    } else if (!doctors.some((doc) => doc.slug === doctorSlug) && doctors[0]) {
-      setDoctorSlug(doctors[0].slug);
-    }
-  }, [initialDoctorSlug, doctors, doctorSlug]);
-
-  const selectedDoctor =
-    doctors.find((doc) => doc.slug === doctorSlug) || doctors[0];
-
-  const handleSubmit = (e: React.FormEvent) => {
+  async function request(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSubmitted(true);
-  };
+    if (busy || !available) return;
+    const data = new FormData(e.currentTarget);
+    const name = String(data.get('name')).trim();
+    const phone = String(data.get('phone')).replace(/[ ()-]/g, '');
+    if (!name) return setError('Enter the patient’s name.');
+    if (!/^(\+91)?\d{10}$/.test(phone)) return setError('Enter a 10-digit mobile number.');
+    if (!(instant.getTime() > Date.now())) return setError('Choose a future date and time in India.');
+    setBusy(true);
+    setError('');
+    try {
+      const fields = { name, phone, mode, doctor_id: doctor.id, requested_date: date, requested_time: time,
+        note: String(data.get('note')).trim() };
+      const content = JSON.stringify(fields);
+      if (attempt.current?.content !== content) attempt.current = { content, key: crypto.randomUUID() };
+      const response = await fetch(managementOrigin + '/api/public/appointment-requests', {
+        method: 'POST', credentials: 'omit', signal: AbortSignal.timeout(15000),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...fields, submission_id: attempt.current.key }),
+      });
+      const result = await response.json();
+      if (response.status !== 202 || !result.received) {
+        setError(typeof result.error === 'string' ? result.error : 'Could not send this request. Please try again.');
+        return;
+      }
+      attempt.current = undefined;
+      setSubmitted(true);
+    } catch {
+      setError('We couldn’t verify delivery. Please retry with the same details or call the clinic.');
+    } finally {
+      setBusy(false);
+    }
+  }
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
-      <button
-        type="button"
-        onClick={() => onNavigate('doctors')}
-        className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-[var(--color-primary)]/70 transition-colors hover:text-[var(--color-primary)]"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        Back to Doctors
+      <button type="button" onClick={() => onNavigate('doctors')}
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-primary)]/80">
+        <ArrowLeft size={16} /> Back to doctors
       </button>
-
-      <div className="mt-5 grid grid-cols-1 gap-8 lg:grid-cols-12">
-        {/* Main Booking Form */}
-        <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-8 lg:col-span-8">
-          <p className="text-xs font-semibold uppercase text-[var(--color-accent)]">
-            Appointment Scheduling
-          </p>
-          <h1 className="type-page-title mt-2 text-[var(--color-primary)]">
-            Book an Appointment
-          </h1>
-          <p className="type-body mt-2 text-[var(--color-primary)]/70">
-            Transparent Clause 11(1) INR consultation fees apply. Zero advance
-            deposit required.
-          </p>
-
+      <div className="mt-5 grid items-start gap-6 lg:grid-cols-12">
+        <section className="min-w-0 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-8 lg:col-span-8">
           {submitted ? (
-            <div className="mt-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-sage)] p-6 text-center">
-              <CheckCircle2 className="mx-auto h-10 w-10 text-[var(--color-accent)]" />
-              <h2 className="type-card-title mt-3 text-[var(--color-primary)]">
-                Appointment Confirmed
-              </h2>
-              <p className="mt-2 text-sm text-[var(--color-primary)]/80">
-                {name || 'Patient'}, your{' '}
-                <span className="font-semibold">
-                  {visitMode === 'in-clinic' ? 'In-Clinic' : 'Telehealth'}
-                </span>{' '}
-                consultation with{' '}
-                <span className="font-semibold text-[var(--color-primary)]">
-                  {selectedDoctor.name}
-                </span>{' '}
-                ({selectedDoctor.specialty}) is booked for{' '}
-                <span className="font-semibold">{date}</span> at{' '}
-                <span className="font-semibold">{slot}</span>.
-              </p>
-              <p className="mt-2 text-xs text-[var(--color-primary)]/65">
-                Estimated Consultation Fee: {selectedDoctor.consultationFee} ·
-                Payable at clinic or via UPI after consultation.
-              </p>
-              <div className="mt-6 flex justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => setSubmitted(false)}
-                  className="clinic-btn-secondary cursor-pointer rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-semibold text-[var(--color-primary)]"
-                >
-                  Book Another
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('home')}
-                  className="clinic-btn-primary cursor-pointer rounded-md bg-[var(--color-primary)] px-5 py-2 text-sm font-semibold text-white"
-                >
-                  Return Home
-                </button>
+            <div role="status">
+              <CheckCircle2 className="mb-5 text-[var(--color-accent)]" size={32} />
+              <h1 ref={success} tabIndex={-1} className="type-page-title text-[var(--color-primary)]">Request received</h1>
+              <p className="type-body mt-3">You requested a visit with {doctor.name} for <strong>{preferred}</strong>.</p>
+              <p className="type-body mt-3">The clinic will call to agree on a time. Your appointment is pending until that call.</p>
+              <div className="mt-7 flex flex-wrap items-center gap-5">
+                <button type="button" className={primary} onClick={() => onNavigate('home')}>Return home</button>
+                <button type="button" className="text-sm font-semibold" onClick={() => {
+                  setSubmitted(false); setDate(''); setTime(''); setMode('in-clinic');
+                }}>Request another visit</button>
               </div>
             </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="mt-6 space-y-5">
-              <div>
-                <label className="block text-xs font-semibold uppercase text-[var(--color-primary)]/70">
-                  Doctor
-                </label>
-                <select
-                  value={doctorSlug}
-                  onChange={(e) => setDoctorSlug(e.target.value)}
-                  className="mt-1.5 w-full rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 text-sm text-[var(--color-primary)] focus:border-[var(--color-accent)] focus:outline-none"
-                >
-                  {doctors.map((doc) => (
-                    <option key={doc.slug} value={doc.slug}>
-                      {doc.name} — {doc.specialty} ({doc.consultationFee})
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <span className="block text-xs font-semibold uppercase text-[var(--color-primary)]/70">
-                  Consultation Mode
-                </span>
-                <div className="mt-1.5 grid grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setVisitMode('in-clinic')}
-                    className={`cursor-pointer rounded-md border px-4 py-2.5 text-sm font-semibold transition-all ${
-                      visitMode === 'in-clinic'
-                        ? 'border-[var(--color-accent)] bg-[var(--color-accent)] text-white'
-                        : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-primary)] hover:border-[var(--color-accent)]/50'
-                    }`}
-                  >
-                    In-Clinic Visit
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setVisitMode('telehealth')}
-                    className={`cursor-pointer rounded-md border px-4 py-2.5 text-sm font-semibold transition-all ${
-                      visitMode === 'telehealth'
-                        ? 'border-[var(--color-accent)] bg-[var(--color-accent)] text-white'
-                        : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-primary)] hover:border-[var(--color-accent)]/50'
-                    }`}
-                  >
-                    24/7 Virtual Telehealth
-                  </button>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold uppercase text-[var(--color-primary)]/70">
-                  Preferred Date
-                </label>
-                <input
-                  type="date"
-                  value={date}
-                  onChange={(e) => setDate(e.target.value)}
-                  required
-                  className="mt-1.5 w-full rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 text-sm text-[var(--color-primary)] focus:border-[var(--color-accent)] focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <span className="block text-xs font-semibold uppercase text-[var(--color-primary)]/70">
-                  Available Time Slots
-                </span>
-                <div className="mt-1.5 grid grid-cols-3 gap-2 sm:grid-cols-6">
-                  {TIME_SLOTS.map((t) => {
-                    const active = slot === t;
-                    return (
-                      <button
-                        key={t}
-                        type="button"
-                        onClick={() => setSlot(t)}
-                        className={`cursor-pointer rounded-md border px-2 py-2 text-xs font-semibold transition-all ${
-                          active
-                            ? 'border-[var(--color-accent)] bg-[var(--color-accent)] text-white'
-                            : 'border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-primary)] hover:border-[var(--color-accent)]/50'
-                        }`}
-                      >
-                        {t}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <label className="block text-xs font-semibold uppercase text-[var(--color-primary)]/70">
-                    Patient Full Name
+          ) : <>
+            <h1 className="type-page-title text-[var(--color-primary)]">Request an appointment</h1>
+            <p className="type-body mt-3 text-[var(--color-primary)]/80">Choose a preferred time. Reception will call to confirm it or suggest another time.</p>
+            {loading ? <p role="status" className="mt-6">Checking the doctor list…</p> :
+              !available ? <div role="alert" className="mt-6">
+                Online requests are currently unavailable. Call {CLINIC_CONTACT.phone} or{' '}
+                <button type="button" className="underline" onClick={() => location.reload()}>try again</button>.
+              </div> :
+              <form className="mt-6" onSubmit={request} onChange={() => setError('')}>
+                <fieldset disabled={busy} className="min-w-0 space-y-5">
+                  <label className={label}>Doctor
+                    <select className={input} value={doctor.id} onChange={e => setDoctorId(Number(e.target.value))}>
+                      {doctors.map(d => <option key={d.id} value={d.id}>{d.name} — {d.specialty}</option>)}
+                    </select>
                   </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Aarav Sharma"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    className="mt-1.5 w-full rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 text-sm text-[var(--color-primary)] focus:border-[var(--color-accent)] focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold uppercase text-[var(--color-primary)]/70">
-                    Mobile Number
+                  <fieldset>
+                    <legend className={label}>Visit type</legend>
+                    <div className="mt-2 flex gap-5 text-sm">
+                      {['in-clinic','telehealth'].map(value => <label className="flex items-center gap-2" key={value}>
+                        <input type="radio" className="accent-[var(--color-accent)]" name="mode" checked={mode === value}
+                          onChange={() => setMode(value)} value={value} />
+                        {value === 'in-clinic' ? 'In clinic' : 'Video'}
+                      </label>)}
+                    </div>
+                  </fieldset>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <label className={label}>Preferred date
+                      <input name="date" type="date" min={indiaDate()} className={input} required value={date}
+                        onChange={e => setDate(e.target.value)} />
+                    </label>
+                    <label className={label}>Preferred time (IST)
+                      <input name="time" type="time" className={input} required value={time}
+                        onChange={e => setTime(e.target.value)} />
+                    </label>
+                  </div>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <label className={label}>Patient’s full name
+                      <input name="name" autoComplete="name" className={input} maxLength={120} required />
+                    </label>
+                    <label className={label}>Callback number
+                      <input name="phone" autoComplete="tel" className={input} type="tel" placeholder="10-digit mobile number" maxLength={20} required />
+                    </label>
+                  </div>
+                  <label className={label}>Note for reception (optional)
+                    <textarea className={input} rows={2} maxLength={300} name="note" placeholder="For example, please call after 2 pm." />
                   </label>
-                  <input
-                    type="tel"
-                    required
-                    placeholder="+91 98230 00000"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    className="mt-1.5 w-full rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 text-sm text-[var(--color-primary)] focus:border-[var(--color-accent)] focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold uppercase text-[var(--color-primary)]/70">
-                  Reason for Visit (Optional)
-                </label>
-                <textarea
-                  rows={2}
-                  placeholder="Briefly describe symptoms, follow-up, or checkup needs..."
-                  value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
-                  className="mt-1.5 w-full rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-primary)] focus:border-[var(--color-accent)] focus:outline-none"
-                />
-              </div>
-
-              <div className="flex flex-col justify-between gap-3 border-t border-[var(--color-border)] pt-5 sm:flex-row sm:items-center">
-                <span className="text-xs text-[var(--color-primary)]/65">
-                  Standard INR fee displayed upfront · Itemised receipt provided
-                </span>
-                <button
-                  type="submit"
-                  className="clinic-btn-primary cursor-pointer rounded-md bg-[var(--color-primary)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--color-primary)]/90"
-                >
-                  Confirm Appointment
-                </button>
-              </div>
-            </form>
-          )}
-        </div>
-
-        {/* Sticky Appointment Summary Sidebar */}
-        <aside className="lg:col-span-4">
-          <div className="sticky top-24 rounded-xl border border-[var(--color-border)] bg-[var(--color-sage)] p-6">
-            <span className="text-xs font-semibold uppercase text-[var(--color-accent)]">
-              Visit Summary
-            </span>
-
-            <div className="mt-4 flex items-center gap-3.5 border-b border-[var(--color-border)] pb-4">
-              <img
-                src={selectedDoctor.photo}
-                alt={selectedDoctor.name}
-                className="h-14 w-14 rounded-xl border border-[var(--color-border)] object-cover object-top"
-              />
-              <div>
-                <h2 className="type-card-title text-[var(--color-primary)]">
-                  {selectedDoctor.name}
-                </h2>
-                <p className="text-xs text-[var(--color-primary)]/70">
-                  {selectedDoctor.specialty} · {selectedDoctor.experience}
-                </p>
-                <p className="mt-0.5 text-xs text-[var(--color-muted)]">
-                  {selectedDoctor.mmcNumber}
-                </p>
-              </div>
+                  {error && <p role="alert" className="text-sm font-medium text-red-800">{error}</p>}
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-border)] pt-5">
+                    <p className="max-w-xs text-xs leading-relaxed text-[var(--color-primary)]/75">Demo only. Use fictional contact details and leave out medical information.</p>
+                    <button className={primary} type="submit">{busy ? 'Sending…' : 'Send request'} <ArrowRight size={16} /></button>
+                  </div>
+                </fieldset>
+              </form>}
+          </>}
+        </section>
+        <aside className="min-w-0 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 lg:col-span-4">
+          {available && <>
+            <div className="flex items-center gap-4">
+              <img className="h-16 w-16 rounded-xl object-cover object-top" alt="" src={doctor.photo} />
+              <div><h2 className="type-card-title">{doctor.name}</h2><p className="text-sm">{doctor.specialty}</p></div>
             </div>
-
-            <div className="type-secondary mt-4 space-y-2.5 text-[var(--color-primary)]/80">
-              <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-[var(--color-primary)]/60">
-                  <Calendar className="h-3.5 w-3.5 text-[var(--color-accent)]" />
-                  Date &amp; Slot
-                </span>
-                <span className="font-semibold text-[var(--color-primary)]">
-                  {date} · {slot}
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-[var(--color-primary)]/60">
-                  <Clock className="h-3.5 w-3.5 text-[var(--color-accent)]" />
-                  Mode
-                </span>
-                <span className="font-semibold text-[var(--color-primary)]">
-                  {visitMode === 'in-clinic' ? 'In-Clinic (Civil Lines)' : 'Video Telehealth'}
-                </span>
-              </div>
-              <div className="flex items-center justify-between border-t border-[var(--color-border)] pt-3">
-                <span className="font-semibold text-[var(--color-primary)]">
-                  Consultation Fee
-                </span>
-                <span className="type-body-sm font-bold text-[var(--color-primary)]">
-                  {selectedDoctor.consultationFee}
-                </span>
-              </div>
-            </div>
-
-            <div className="mt-5 rounded-lg border border-[var(--color-border)] bg-[var(--color-sage)] p-3.5 text-xs leading-relaxed text-[var(--color-primary)]/75">
-              <p className="flex items-center gap-1.5 font-semibold text-[var(--color-primary)]">
-                <ShieldCheck className="h-4 w-4 text-[var(--color-accent)]" />
-                Clause 11(1) Price Guarantee
-              </p>
-              <p className="mt-1">
-                No advance payment required. Any follow-up within 7 days is
-                ₹300. Need help? Call {CLINIC_CONTACT.phone}.
-              </p>
-            </div>
-          </div>
+            <dl className="my-5 space-y-3 border-y border-[var(--color-border)] py-5 text-sm">
+              <div className="flex justify-between gap-3"><dt>Visit type</dt><dd>{modeName}</dd></div>
+              <div className="flex justify-between gap-3"><dt>Consultation fee</dt><dd className="font-semibold">{doctor.consultationFee}</dd></div>
+              {preferred && <div className="flex items-start gap-2"><Calendar size={17} /><dt className="sr-only">Requested time</dt><dd>{preferred}</dd></div>}
+            </dl>
+            {doctor.schedule && <p className="mb-5 text-sm leading-relaxed">{doctor.schedule}</p>}
+          </>}
+          <p className="font-semibold">Prefer to call?</p>
+          <a className="mt-2 inline-flex items-center gap-2 text-sm text-[var(--color-accent)]" href={'tel:' + CLINIC_CONTACT.phone.replace(/ /g, '')}>
+            <Phone size={16} /> {CLINIC_CONTACT.phone}
+          </a>
         </aside>
       </div>
     </div>
   );
-};
+}

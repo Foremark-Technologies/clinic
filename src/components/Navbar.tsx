@@ -141,10 +141,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="clinic-btn-primary cursor-pointer rounded-md bg-[var(--color-primary)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--color-primary)]/90"
           >
             {language === 'en'
-              ? 'Book an Appointment →'
+              ? 'Request a visit →'
               : language === 'mr'
-                ? 'अपॉइंटमेंट बुक करा →'
-                : 'अपॉइंटमेंट बुक करें →'}
+                ? 'भेटीसाठी विनंती करा →'
+                : 'अपॉइंटमेंट का अनुरोध करें →'}
           </button>
         </div>
 
@@ -222,7 +222,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }}
                 className="cursor-pointer rounded-md bg-[var(--color-primary)] px-3.5 py-1.5 text-sm font-semibold text-white"
               >
-                Book an Appointment
+                Request a visit
               </button>
             </div>
           </div>
