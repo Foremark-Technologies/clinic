@@ -30,6 +30,7 @@ export interface PatientRight {
 }
 
 export interface Doctor {
+  id?: number;
   slug: string;
   name: string;
   qualification: string;

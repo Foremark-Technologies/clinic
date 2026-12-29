@@ -51,7 +51,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 onClick={() => onNavigate('book')}
                 className="clinic-btn-primary inline-flex cursor-pointer items-center gap-2 rounded-md bg-[var(--color-primary)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--color-primary)]/90"
               >
-                Book an Appointment
+                Request an appointment
                 <ArrowRight className="h-4 w-4" />
               </button>
               <button
@@ -218,7 +218,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   onClick={() => onNavigate('book', doc.slug)}
                   className="clinic-btn-primary mt-4 inline-flex w-full cursor-pointer items-center justify-center rounded-md bg-[var(--color-primary)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--color-primary)]/90"
                 >
-                  Book Appointment
+                  Request a visit
                 </button>
               </article>
             ))}
@@ -321,7 +321,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               onClick={() => onNavigate('book')}
               className="clinic-btn-primary inline-flex cursor-pointer items-center gap-2 rounded-md bg-[var(--color-primary)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--color-primary)]/90"
             >
-              Book an Appointment
+              Request an appointment
               <ArrowRight className="h-4 w-4" />
             </button>
             <button

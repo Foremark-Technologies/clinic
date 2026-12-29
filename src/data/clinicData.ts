@@ -478,12 +478,12 @@ export const CLINIC_FAQS: ClinicFaq[] = [
   {
     question: 'Do I need an advance deposit to book an appointment?',
     answer:
-      'No. You can reserve your in-clinic or telehealth slot online with zero advance deposit. You pay at the clinic desk or via UPI after your consultation, with an itemised Clause 11(1) receipt.',
+      'No deposit is needed to request an appointment. Choose a preferred date and time online. Reception will call to agree on a time before the visit is booked.',
   },
   {
     question: 'Are walk-in patients accepted without prior booking?',
     answer:
-      'Yes, walk-in patients are welcome daily from 08:30 AM to 08:30 PM. Emergency stabilization is provided immediately. Booking online simply guarantees your preferred time slot with minimal wait.',
+      'Yes, walk-in patients are welcome daily from 08:30 AM to 08:30 PM. If you prefer a particular time, send a request and wait for the clinic to confirm it by phone.',
   },
   {
     question: 'How quickly will I receive my lab and ECG reports?',

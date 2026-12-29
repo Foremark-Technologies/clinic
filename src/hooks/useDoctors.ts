@@ -47,6 +47,7 @@ function resolvePhoto(raw: string | undefined): string {
 
 function mapDoctor(row: ApiDoctor): Doctor {
   return {
+    id: row.id,
     slug: row.slug?.trim() || slugify(row.name),
     name: row.name,
     qualification: row.qualification,
@@ -68,7 +69,7 @@ let inflight: Promise<Doctor[]> | null = null;
 async function fetchDoctors(): Promise<Doctor[]> {
   if (cachedDoctors) return cachedDoctors;
   if (!inflight) {
-    inflight = fetch(`${managementOrigin}/api/public/doctors`)
+    inflight = fetch(`${managementOrigin}/api/public/doctors`, { signal: AbortSignal.timeout(12000) })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json() as Promise<{ doctors?: ApiDoctor[] }>;
