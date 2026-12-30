@@ -63,8 +63,12 @@ export function BookPage({ initialDoctorSlug, onNavigate }: BookPageProps) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...fields, submission_id: attempt.current.key }),
       });
+      if (response.status === 409) {
+        setError('These details were not saved. Call reception to check or change an earlier request.');
+        return;
+      }
       const result = await response.json();
-      if (response.status !== 202 || !result.received) {
+      if (response.status !== 202 || result.received !== true) {
         setError(typeof result.error === 'string' ? result.error : 'Could not send this request. Please try again.');
         return;
       }
